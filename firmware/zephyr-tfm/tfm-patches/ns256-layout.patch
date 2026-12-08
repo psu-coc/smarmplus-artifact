@@ -1,0 +1,149 @@
+diff --git a/platform/ext/target/stm/common/stm32l5xx/bl2/tfm_low_level_security.c b/platform/ext/target/stm/common/stm32l5xx/bl2/tfm_low_level_security.c
+index 6ad256812..f6c132d50 100644
+--- a/platform/ext/target/stm/common/stm32l5xx/bl2/tfm_low_level_security.c
++++ b/platform/ext/target/stm/common/stm32l5xx/bl2/tfm_low_level_security.c
+@@ -205,7 +205,7 @@ void TFM_LL_SECU_CheckStaticProtections(void)
+ 
+   /* Check bank1 secure flash protection */
+   start = FLASH_AREA_BL2_OFFSET / PAGE_SIZE;
+-  end = (FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE - 1) / PAGE_SIZE;
++  end = (FLASH_AREA_0_OFFSET + FLASH_S_PARTITION_SIZE - 1) / PAGE_SIZE;
+   if (end > PAGE_MAX_NUMBER_IN_BANK)
+   {
+     end = PAGE_MAX_NUMBER_IN_BANK;
+@@ -230,7 +230,7 @@ void TFM_LL_SECU_CheckStaticProtections(void)
+ 
+   /* Check bank2 secure flash protection */
+   start = FLASH_AREA_BL2_OFFSET;
+-  end = (FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE - 1) / PAGE_SIZE;
++  end = (FLASH_AREA_0_OFFSET + FLASH_S_PARTITION_SIZE - 1) / PAGE_SIZE;
+   if (end > PAGE_MAX_NUMBER_IN_BANK)
+   {
+     end = end - (PAGE_MAX_NUMBER_IN_BANK + 1);
+@@ -516,8 +516,13 @@ static void sau_and_idau_cfg(void)
+ #else
+   SAU->RNR  = 3;
+   SAU->RBAR = ((uint32_t)FLASH_BASE_NS + FLASH_AREA_1_OFFSET) & SAU_RBAR_BADDR_Msk;
++#if defined(SMARM_NS256_LAYOUT_VERIFIED) && SMARM_NS256_LAYOUT_VERIFIED
++  SAU->RLAR = (((uint32_t)FLASH_BASE_NS + FLASH_AREA_1_OFFSET
++                + FLASH_AREA_1_SIZE - 1) & SAU_RLAR_LADDR_Msk) | SAU_RLAR_ENABLE_Msk;
++#else
+   SAU->RLAR = (((uint32_t)FLASH_BASE_NS + FLASH_AREA_3_OFFSET
+                 + FLASH_AREA_3_SIZE - 1) & SAU_RLAR_LADDR_Msk) | SAU_RLAR_ENABLE_Msk;
++#endif
+ #endif
+   /* Force memory writes before continuing */
+   __DSB();
+@@ -546,7 +551,7 @@ static void mpu_init_cfg(void)
+   /* descriptor 0 is set execute readonly before jumping in Secure application */
+   region_cfg.region_nr = 0;
+   region_cfg.region_base = FLASH_BASE_S + FLASH_AREA_0_OFFSET ;
+-  region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE - 1;
++  region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_S_PARTITION_SIZE - 1;
+   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+   region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
+   region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+@@ -555,6 +560,8 @@ static void mpu_init_cfg(void)
+   {
+     Error_Handler();
+   }
++  /* The single-image layout has no secondary slot. */
++#if !(defined(SMARM_NS256_LAYOUT_VERIFIED) && SMARM_NS256_LAYOUT_VERIFIED)
+   region_cfg.region_nr = 1;
+   region_cfg.region_base = FLASH_BASE_S + FLASH_AREA_1_OFFSET ;
+   region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_3_OFFSET + FLASH_AREA_3_SIZE - 1;
+@@ -566,6 +573,7 @@ static void mpu_init_cfg(void)
+   {
+     Error_Handler();
+   }
++#endif
+   region_cfg.region_nr = 2;
+   region_cfg.region_base = FLASH_BASE_S;
+   region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_BL2_OFFSET - 1;
+@@ -629,6 +637,8 @@ static void mpu_init_cfg(void)
+   {
+     Error_Handler();
+   }
++  /* The single-image layout has no secondary slot. */
++#if !(defined(SMARM_NS256_LAYOUT_VERIFIED) && SMARM_NS256_LAYOUT_VERIFIED)
+   region_cfg.region_nr = 1;
+   region_cfg.region_base = FLASH_BASE_NS + FLASH_AREA_2_OFFSET;
+   region_cfg.region_limit = FLASH_BASE_NS + FLASH_AREA_3_OFFSET + FLASH_AREA_3_SIZE - 1;
+@@ -640,6 +650,7 @@ static void mpu_init_cfg(void)
+   {
+     Error_Handler();
+   }
++#endif
+   /* Forbid execuction on full SRAM area */
+   region_cfg.region_nr = 2;
+ #ifdef TFM_ERROR_HANDLER_NON_SECURE
+@@ -698,7 +709,7 @@ static void mpu_appli_cfg(void)
+   /* region 0 is now enable for execution */
+   region_cfg.region_nr = 0;
+   region_cfg.region_base = FLASH_BASE_S + FLASH_AREA_0_OFFSET ;
+-  region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE - 1;
++  region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_S_PARTITION_SIZE - 1;
+   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+   region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_ONLY;
+   region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+diff --git a/platform/ext/target/stm/nucleo_l552ze_q/image_macros_to_preprocess_bl2.c b/platform/ext/target/stm/nucleo_l552ze_q/image_macros_to_preprocess_bl2.c
+index 0ed8b3ebe..71e08b7ec 100644
+--- a/platform/ext/target/stm/nucleo_l552ze_q/image_macros_to_preprocess_bl2.c
++++ b/platform/ext/target/stm/nucleo_l552ze_q/image_macros_to_preprocess_bl2.c
+@@ -1,3 +1,7 @@
++/* Keep the STM32 post-build address metadata aligned with the research-only
++ * primary-only NS256 layout used by the NUCLEO-L552ZE-Q application.
++ */
++#define SMARM_NS256_LAYOUT_VERIFIED 1
+ #define BL2
+ #include "flash_layout.h"
+ 
+diff --git a/platform/ext/target/stm/nucleo_l552ze_q/partition/flash_layout.h b/platform/ext/target/stm/nucleo_l552ze_q/partition/flash_layout.h
+index 634f42b37..093b0e5f8 100644
+--- a/platform/ext/target/stm/nucleo_l552ze_q/partition/flash_layout.h
++++ b/platform/ext/target/stm/nucleo_l552ze_q/partition/flash_layout.h
+@@ -115,8 +115,17 @@
+ #define FLASH_ITS_AREA_OFFSET           (FLASH_PS_AREA_OFFSET+FLASH_PS_AREA_SIZE)
+ #define FLASH_ITS_AREA_SIZE             (0x2000)   /* 8 KB */
+ 
++#if defined(SMARM_NS256_LAYOUT_VERIFIED) && SMARM_NS256_LAYOUT_VERIFIED
++/* Research-only single-image layout: S (176 KiB) followed by NS256 (256 KiB).
++ * The combined MCUboot image occupies area 0; area 1 names the NS subrange.
++ * No update slot is allocated on the 512 KiB device.
++ */
++#define FLASH_S_PARTITION_SIZE          (0x2C000) /* S partition */
++#define FLASH_NS_PARTITION_SIZE         (0x40000) /* NS256 partition */
++#else
+ #define FLASH_S_PARTITION_SIZE          (0x2D000) /* S partition */
+ #define FLASH_NS_PARTITION_SIZE         (0x9000) /* NS partition */
++#endif
+ #define FLASH_PARTITION_SIZE (FLASH_S_PARTITION_SIZE+FLASH_NS_PARTITION_SIZE)
+ /* Secure image primary slot */
+ #define FLASH_AREA_0_ID                 (1)
+@@ -125,16 +134,25 @@
+ #endif
+ /* Non-secure image primary slot */
+ #define FLASH_AREA_1_ID                 (FLASH_AREA_0_ID + 1)
+-#define FLASH_AREA_1_OFFSET             (FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE)
++#define FLASH_AREA_1_OFFSET             (FLASH_AREA_0_OFFSET + FLASH_S_PARTITION_SIZE)
+ #define FLASH_AREA_1_SIZE               (FLASH_NS_PARTITION_SIZE)
+ /* Secure image secondary slot */
+ #define FLASH_AREA_2_ID                 (FLASH_AREA_1_ID + 1)
++#if defined(SMARM_NS256_LAYOUT_VERIFIED) && SMARM_NS256_LAYOUT_VERIFIED
++#define FLASH_AREA_2_OFFSET             (FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE)
++#define FLASH_AREA_2_SIZE               (0x0)
++#else
+ #define FLASH_AREA_2_OFFSET             (FLASH_AREA_1_OFFSET + FLASH_AREA_1_SIZE)
+ #define FLASH_AREA_2_SIZE               (FLASH_S_PARTITION_SIZE)
++#endif
+ /* Non-secure image secondary slot */
+ #define FLASH_AREA_3_ID                 (FLASH_AREA_2_ID + 1)
+ #define FLASH_AREA_3_OFFSET             (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE)
++#if defined(SMARM_NS256_LAYOUT_VERIFIED) && SMARM_NS256_LAYOUT_VERIFIED
++#define FLASH_AREA_3_SIZE               (0x0)
++#else
+ #define FLASH_AREA_3_SIZE               (FLASH_NS_PARTITION_SIZE)
++#endif
+ 
+ #define FLASH_AREA_SCRATCH_ID           (FLASH_AREA_3_ID + 1)
+ 

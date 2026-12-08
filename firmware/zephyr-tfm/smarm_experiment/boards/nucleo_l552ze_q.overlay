@@ -1,0 +1,7 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	zephyr,user {
+		gpios = <&gpioa 7 0>, <&gpioa 6 GPIO_PULL_UP>;
+	};
+};

@@ -1,0 +1,7 @@
+t_meter_start=30416.977895
+t_reset=30421.315929
+reset_rc=0
+far_mean_seen=True
+meter_period_s=0.0100004
+meter_bad_reports=1
+samples=3824

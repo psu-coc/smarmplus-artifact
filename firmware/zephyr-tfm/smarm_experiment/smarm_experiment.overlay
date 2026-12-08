@@ -1,0 +1,34 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	zephyr,user {
+		gpios = <&gpioa 7 0>, <&gpioa 6 GPIO_PULL_UP>;
+	};
+};
+
+/* Research-only NS256 layout prototype; secondary slots are unavailable. */
+&slot0_partition {
+	reg = <0x00014000 0x0002c000>;
+};
+
+&slot0_ns_partition {
+	reg = <0x00040000 0x00040000>;
+};
+
+&slot1_partition {
+	status = "disabled";
+};
+
+&slot1_ns_partition {
+	status = "disabled";
+};
+
+/* Free-running NS timebase for Gate 3 scientific timestamps.
+ * APB1/TIM2 is 110 MHz on this board; prescaler 109 gives 1 MHz. */
+&timers2 {
+	st,prescaler = <109>;
+	status = "okay";
+	counter {
+		status = "okay";
+	};
+};

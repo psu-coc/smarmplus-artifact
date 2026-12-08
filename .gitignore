@@ -1,0 +1,12 @@
+build/
+*.elf
+*.bin
+*.hex
+*.o
+__pycache__/
+.DS_Store
+
+# Keep finalized UART capture logs (serial captures, not firmware images).
+!logs/
+!logs/**/
+!logs/**/*.bin
