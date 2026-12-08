@@ -1,0 +1,14 @@
+tag=authreq_energy_m0_original_B1024
+reset_mono_s=3.702999999979511
+idle_before_reset_s=3.5
+t_mono0_ref=0
+t_wall0=1796309487.652052
+duration_mono_s=28.422
+uart_lines=53
+meter_samples=2832
+attest_start_count=10
+attest_end_count=10
+meter_non_data_pkts=1
+meter_write_errors=0
+errors=
+stop_flag=True

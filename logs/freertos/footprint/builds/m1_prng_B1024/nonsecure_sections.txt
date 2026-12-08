@@ -1,0 +1,53 @@
+﻿
+C:\Users\PC\STM32CubeIDE\workspace_2.0.0\freertos\STM32CubeIDE\NonSecure\Debug\FreeRTOS_SecureIOToggle_TrustZone_NonSecure.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   000001f8  08040000  08040000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00005c30  08040200  08040200  00001200  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       000008c8  08045e30  08045e30  00006e30  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .ARM.extab    00000000  080466f8  080466f8  00008060  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000008  080466f8  080466f8  000076f8  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  5 .preinit_array 00000000  08046700  08046700  00008060  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000008  08046700  08046700  00007700  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000008  08046708  08046708  00007708  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000060  20018000  08046710  00008000  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .bss          00009a98  20018060  08046770  00008060  2**3
+                  ALLOC
+ 10 .noinit       00000000  20021af8  08050208  00000000  2**0
+                  ALLOC
+ 11 ._user_heap_stack 00000600  20021af8  08046770  00008af8  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000036  00000000  00000000  00008060  2**0
+                  CONTENTS, READONLY
+ 13 .debug_line   00026977  00000000  00000000  00008096  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_line_str 0000007f  00000000  00000000  0002ea0d  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_info   0002b5a3  00000000  00000000  0002ea8c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_abbrev 000051f1  00000000  00000000  0005a02f  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_aranges 00001920  00000000  00000000  0005f220  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_str    0011873a  00000000  00000000  00060b40  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_rnglists 00001d46  00000000  00000000  0017927a  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .debug_loclists 00013956  00000000  00000000  0017afc0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 21 .debug_macro  0002ac73  00000000  00000000  0018e916  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .comment      00000043  00000000  00000000  001b9589  2**0
+                  CONTENTS, READONLY
+ 23 .debug_frame  00004a34  00000000  00000000  001b95cc  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS

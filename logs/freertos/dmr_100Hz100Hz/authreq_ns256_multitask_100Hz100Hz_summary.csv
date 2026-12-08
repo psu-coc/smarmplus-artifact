@@ -1,0 +1,3 @@
+"run","task","rows","ontime","censored","missed","dmr_missed_over_evaluated","latency_us_median","latency_us_p99","latency_us_max","attest_rounds_in_obs","attest_rounds_total","tdis_avg_cy","tdis_max_cy","last_round_ms","sonar_wheel_starts"
+"AuthReq_attest_mode0_B1024_100Hz100Hz_wall10","sonar","1001","999","2","0","0","505","981","991","40","41","103064","103876","246","1000/1000 (ratio 1.000000 ppm=1000000)"
+"AuthReq_attest_mode0_B1024_100Hz100Hz_wall10","wheel","1001","999","2","0","0","463","938","948","40","41","103064","103876","246","1000/1000 (ratio 1.000000 ppm=1000000)"

@@ -1,0 +1,63 @@
+[   0.052 s] 
+[   0.053 s] [NS boot] SMARM Baseline |M|=128KiB @0x08060000, 1 pass.
+[   0.053 s] UART log: ST-Link VCP=USART3 (COMx) + LPUART1 PG7 ??? 115200. Open terminal BEFORE reset.
+[   0.053 s] Starting FreeRTOS (FAR: Baseline + NormalTask 1000 Hz)...
+[   0.101 s] FreeRTOS tasks created (Baseline + NormalTask 1000 Hz). Starting scheduler...
+[   0.101 s] SMARM_Experiment_Task running (FAR + NormalTask 1000 Hz).
+[   0.102 s] 
+[   0.102 s] SMARM FAR/Energy shuffle=original B=2048 |M|=256KiB @0x08040000, 1 pass/round, NormalTask @10 Hz, HMAC IRQ-off (10 rounds).
+[   0.102 s] Allocating secure context (8 KiB)...
+[   0.102 s] Secure context OK. Waiting 1 s then starting rounds...
+[   1.125 s]   NS: SECURE_LEDToggle OK (SG path alive)
+[   1.126 s] Calling SECURE_ShuffledHMAC_secure (round 1)...
+[   1.127 s] Attest_Start round=1
+[   1.358 s] Attest_End round=1
+[   1.359 s]   NS: returned from SECURE_ShuffledHMAC_secure
+[   1.359 s] Returned from secure attestation (round 1).
+[   1.359 s] Round 1: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[   1.359 s] t_disabled avg=205623 cy (1.869 ms), max=206123 cy (1.873 ms)
+[   3.379 s] Attest_Start round=2
+[   3.616 s] Attest_End round=2
+[   3.617 s] Round 2: Runtime=242 ms, NS=2/2 activations, FAR=1.0000
+[   3.617 s] t_disabled avg=205623 cy (1.869 ms), max=206125 cy (1.873 ms)
+[   5.584 s] Attest_Start round=3
+[   5.864 s] Attest_End round=3
+[   5.864 s] Round 3: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[   5.864 s] t_disabled avg=205619 cy (1.869 ms), max=206123 cy (1.873 ms)
+[   7.839 s] Attest_Start round=4
+[   8.072 s] .Attest_End round=4
+[   8.118 s] Round 4: Runtime=242 ms, NS=2/2 activations, FAR=1.0000
+[   8.119 s] t_disabled avg=205622 cy (1.869 ms), max=206146 cy (1.874 ms)
+[  10.097 s] Attest_Start round=5
+[  10.332 s] Attest_End round=5
+[  10.333 s] Round 5: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[  10.333 s] t_disabled avg=205622 cy (1.869 ms), max=206117 cy (1.873 ms)
+[  12.364 s] Attest_Start round=6
+[  12.595 s] Attest_End round=6
+[  12.595 s] Round 6: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[  12.596 s] t_disabled avg=205622 cy (1.869 ms), max=206123 cy (1.873 ms)
+[  14.611 s] Attest_Start round=7
+[  14.844 s] Attest_End round=7
+[  14.844 s] Round 7: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[  14.845 s] t_disabled avg=205622 cy (1.869 ms), max=206135 cy (1.873 ms)
+[  16.831 s] Attest_Start round=8
+[  17.062 s] .Attest_End round=8
+[  17.063 s] Round 8: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[  17.110 s] t_disabled avg=205622 cy (1.869 ms), max=206123 cy (1.873 ms)
+[  19.088 s] Attest_Start round=9
+[  19.321 s] Attest_End round=9
+[  19.321 s] Round 9: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[  19.321 s] t_disabled avg=205622 cy (1.869 ms), max=206123 cy (1.873 ms)
+[  21.351 s] Attest_Start round=10
+[  21.586 s] Attest_End round=10
+[  21.586 s] Round 10: Runtime=242 ms, NS=1/2 activations, FAR=0.5000
+[  21.586 s] t_disabled avg=205622 cy (1.869 ms), max=206123 cy (1.873 ms)
+[  23.553 s] 
+[  23.600 s] === SUMMARY SMARM Baseline FAR @10 Hz shuffle=original B=2048 (10 rounds) ===
+[  23.601 s] Mean: 242 ms
+[  23.601 s] Min:  242 ms
+[  23.601 s] Max:  242 ms
+[  23.601 s] FAR mean=0.6000, min=0.5000, max=1.0000
+[  23.601 s] t_disabled: DWT over each IRQ-off window (110 MHz).
+[  23.601 s] ==========================================
+[  23.601 s] Done. Press RESET to run again.

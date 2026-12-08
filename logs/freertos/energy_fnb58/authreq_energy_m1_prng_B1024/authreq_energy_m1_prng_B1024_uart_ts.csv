@@ -1,0 +1,54 @@
+t_mono_s,host_unix_s,line
+3.984000,1796309566.251950,"[NS boot] SMARM Baseline |M|=128KiB @0x08060000, 1 pass."
+3.984000,1796309566.251950,UART log: ST-Link VCP=USART3 (COMx) + LPUART1 PG7 — 115200. Open terminal BEFORE reset.
+3.984000,1796309566.251950,Starting FreeRTOS (FAR: Baseline + NormalTask 1000 Hz)...
+4.047000,1796309566.313405,FreeRTOS tasks created (Baseline + NormalTask 1000 Hz). Starting scheduler...
+4.047000,1796309566.313405,SMARM_Experiment_Task running (FAR + NormalTask 1000 Hz).
+4.047000,1796309566.313405,"SMARM FAR/Energy shuffle=prng B=1024 |M|=256KiB @0x08040000, 1 pass/round, NormalTask @1000 Hz, HMAC IRQ-off (10 rounds)."
+4.047000,1796309566.313405,Allocating secure context (8 KiB)...
+4.047000,1796309566.313405,Secure context OK. Waiting 1 s then starting rounds...
+5.047000,1796309567.309255,  NS: SECURE_LEDToggle OK (SG path alive)
+5.047000,1796309567.309255,Calling SECURE_ShuffledHMAC_secure (round 1)...
+5.047000,1796309567.309255,Attest_Start round=1
+5.297000,1796309567.558487,Attest_End round=1
+5.297000,1796309567.558487,  NS: returned from SECURE_ShuffledHMAC_secure
+5.297000,1796309567.558487,Returned from secure attestation (round 1).
+5.359000,1796309567.621884,"Round 1: Runtime=261 ms, NS=262/261 activations, FAR=1.0038"
+5.359000,1796309567.621884,"t_disabled avg=103167 cy (937.881 us), max=103877 cy (944.336 us)"
+7.359000,1796309569.613264,Attest_Start round=2
+7.609000,1796309569.863952,.Attest_End round=2
+7.609000,1796309569.863952,"Round 2: Runtime=262 ms, NS=262/262 activations, FAR=1.0000"
+7.609000,1796309569.863952,"t_disabled avg=103168 cy (937.890 us), max=103883 cy (944.390 us)"
+9.593000,1796309571.852924,Attest_Start round=3
+9.843000,1796309572.101926,Attest_End round=3
+9.843000,1796309572.101926,"Round 3: Runtime=261 ms, NS=262/261 activations, FAR=1.0038"
+9.906000,1796309572.164906,"t_disabled avg=103167 cy (937.881 us), max=103877 cy (944.336 us)"
+11.890000,1796309574.155953,Attest_Start round=4
+12.140000,1796309574.404923,.Attest_End round=4
+12.140000,1796309574.404923,"Round 4: Runtime=262 ms, NS=262/262 activations, FAR=1.0000"
+12.140000,1796309574.404923,"t_disabled avg=103168 cy (937.890 us), max=103877 cy (944.336 us)"
+14.140000,1796309576.399858,Attest_Start round=5
+14.390000,1796309576.649463,Attest_End round=5
+14.390000,1796309576.649463,"Round 5: Runtime=261 ms, NS=262/261 activations, FAR=1.0038"
+14.390000,1796309576.649463,"t_disabled avg=103167 cy (937.881 us), max=103877 cy (944.336 us)"
+16.375000,1796309578.641357,Attest_Start round=6
+16.687000,1796309578.953595,.Attest_End round=6
+16.687000,1796309578.953595,"Round 6: Runtime=262 ms, NS=262/262 activations, FAR=1.0000"
+16.687000,1796309578.953595,"t_disabled avg=103168 cy (937.890 us), max=103837 cy (943.972 us)"
+18.687000,1796309580.951416,Attest_Start round=7
+18.937000,1796309581.200102,Attest_End round=7
+18.937000,1796309581.200102,"Round 7: Runtime=261 ms, NS=262/261 activations, FAR=1.0038"
+18.937000,1796309581.200102,"t_disabled avg=103167 cy (937.881 us), max=103883 cy (944.390 us)"
+20.922000,1796309583.188644,Attest_Start round=8
+21.172000,1796309583.436873,.Attest_End round=8
+21.172000,1796309583.436873,"Round 8: Runtime=262 ms, NS=262/262 activations, FAR=1.0000"
+21.234000,1796309583.500051,"t_disabled avg=103168 cy (937.890 us), max=103877 cy (944.336 us)"
+23.234000,1796309585.492954,Attest_Start round=9
+23.484000,1796309585.742082,Attest_End round=9
+23.484000,1796309585.742082,"Round 9: Runtime=261 ms, NS=262/261 activations, FAR=1.0038"
+23.484000,1796309585.742082,"t_disabled avg=103167 cy (937.881 us), max=103883 cy (944.390 us)"
+25.437000,1796309587.703921,Attest_Start round=10
+25.765000,1796309588.019497,.Attest_End round=10
+25.765000,1796309588.019497,"Round 10: Runtime=262 ms, NS=262/262 activations, FAR=1.0000"
+25.765000,1796309588.019497,"t_disabled avg=103167 cy (937.881 us), max=103877 cy (944.336 us)"
+27.781000,1796309590.034979,=== SUMMARY SMARM Baseline FAR @1000 Hz shuffle=prng B=1024 (10 rounds) ===

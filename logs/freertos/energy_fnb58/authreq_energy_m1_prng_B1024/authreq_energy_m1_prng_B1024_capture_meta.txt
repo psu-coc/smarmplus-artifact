@@ -1,0 +1,14 @@
+tag=authreq_energy_m1_prng_B1024
+reset_mono_s=3.7030000000377186
+idle_before_reset_s=3.5
+t_mono0_ref=0
+t_wall0=1796309562.265218
+duration_mono_s=28.593
+uart_lines=53
+meter_samples=2844
+attest_start_count=10
+attest_end_count=10
+meter_non_data_pkts=1
+meter_write_errors=0
+errors=
+stop_flag=True

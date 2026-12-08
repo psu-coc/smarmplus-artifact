@@ -1,0 +1,2 @@
+﻿   text	   data	    bss	    dec	    hex	filename
+  34480	    528	  12528	  47536	   b9b0	C:\Users\PC\STM32CubeIDE\workspace_2.0.0\freertos\STM32CubeIDE\Secure\Debug\FreeRTOS_SecureIOToggle_TrustZone_Secure.elf

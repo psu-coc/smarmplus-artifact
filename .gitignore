@@ -1,12 +1,39 @@
 build/
+Debug/
+Release/
 *.elf
-*.bin
 *.hex
 *.o
+*.d
+*.a
+*.la
+*.lo
+*.obj
+*.axf
+*.list
+*.cyclo
+*.pedo
 __pycache__/
 .DS_Store
+.vscode/
+*.pyc
+scripts/**/out/
 
-# Keep finalized UART capture logs (serial captures, not firmware images).
+# Keep finalized UART / meter capture blobs under logs/ (serial captures, not firmware images).
 !logs/
 !logs/**/
 !logs/**/*.bin
+
+# Preserve lightweight footprint artifacts used for Table 4 (maps / stack-usage).
+!logs/**/*.map
+!logs/**/*.su
+!logs/**/*.csv
+!logs/**/*.txt
+!logs/**/*.md
+!logs/**/*.json
+
+# Bulky footprint dumps (maps/su retained)
+logs/**/secure_dis.txt
+logs/**/*_dis.txt
+logs/**/*_nm.txt
+

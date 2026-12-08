@@ -1,0 +1,4 @@
+mode,mode_name,B,rounds,uart_error_lines,runtime_ms_mean,runtime_ms_min,runtime_ms_max,mean_power_mW,idle_power_mW,idle_window_s,energy_mJ_mean,energy_mJ_min,energy_mJ_max,host_vs_uart_ms_mean,attest_starts,attest_ends
+0,SMARM,1024,10,0,249.0,249,249,372.91,382.11,3.403,90.463,84.475,94.991,-2.20,10,10
+1,SMARM+PRNG,1024,10,0,261.5,261,262,373.29,378.41,3.403,95.629,85.632,118.778,2.50,10,10
+2,SMARM+FPE,1024,10,0,354.0,354,354,374.95,378.47,3.403,134.486,109.248,148.085,6.90,10,10

@@ -1,0 +1,5992 @@
+{
+  "completed": {
+    "fpe-b1024-1000hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "432",
+          "duration_ms": "432",
+          "expected": "432",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=1024 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10000 target_hz=1000 block=1024",
+      "timebase_lines": 10
+    },
+    "fpe-b1024-100hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "43",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10238",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "42",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "43",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10238",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "43",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10238",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "42",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "43",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10238",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "43",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10238",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "43",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10238",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "42",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "43",
+          "duration_ms": "427",
+          "expected": "42",
+          "far_x10000": "10238",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=1024 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10166 min_x10000=10000 max_x10000=10238 target_hz=100 block=1024",
+      "timebase_lines": 10
+    },
+    "fpe-b1024-10hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5078,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "4",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "5",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "12500",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "5",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "12500",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "5",
+          "duration_ms": "426",
+          "expected": "4",
+          "far_x10000": "12500",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=1024 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10750 min_x10000=10000 max_x10000=12500 target_hz=10 block=1024",
+      "timebase_lines": 10
+    },
+    "fpe-b128-1000hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2005",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10005",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2004",
+          "duration_ms": "2004",
+          "expected": "2004",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=128 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10005 target_hz=1000 block=128",
+      "timebase_lines": 10
+    },
+    "fpe-b128-100hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "199",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10051",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "198",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "199",
+          "duration_ms": "1982",
+          "expected": "198",
+          "far_x10000": "10051",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=128 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10010 min_x10000=10000 max_x10000=10051 target_hz=100 block=128",
+      "timebase_lines": 10
+    },
+    "fpe-b128-10hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5078,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "19",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "19",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "19",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "20",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10526",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "20",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10526",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "20",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10526",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "20",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10526",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "20",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10526",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "20",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10526",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "20",
+          "duration_ms": "1980",
+          "expected": "19",
+          "far_x10000": "10526",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=128 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10368 min_x10000=10000 max_x10000=10526 target_hz=10 block=128",
+      "timebase_lines": 10
+    },
+    "fpe-b2048-1000hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 4764,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "241",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7579",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "242",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7610",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7673",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "242",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7610",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "241",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7579",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "243",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7642",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "242",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7610",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "241",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7579",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "241",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7579",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "242",
+          "duration_ms": "318",
+          "expected": "318",
+          "far_x10000": "7610",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=2048 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=7607 min_x10000=7579 max_x10000=7673 target_hz=1000 block=2048",
+      "timebase_lines": 10
+    },
+    "fpe-b2048-100hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 4870,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "315",
+          "expected": "31",
+          "far_x10000": "7742",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=2048 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=7742 min_x10000=7742 max_x10000=7742 target_hz=100 block=2048",
+      "timebase_lines": 10
+    },
+    "fpe-b2048-10hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5068,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "6667",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "6667",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "6667",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "6667",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "6667",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "315",
+          "expected": "3",
+          "far_x10000": "6667",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=2048 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=8000 min_x10000=6667 max_x10000=10000 target_hz=10 block=2048",
+      "timebase_lines": 10
+    },
+    "fpe-b256-1000hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "1107",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10009",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "1106",
+          "duration_ms": "1106",
+          "expected": "1106",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=256 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10009 target_hz=1000 block=256",
+      "timebase_lines": 10
+    },
+    "fpe-b256-100hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "110",
+          "duration_ms": "1094",
+          "expected": "109",
+          "far_x10000": "10092",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=256 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10092 min_x10000=10092 max_x10000=10092 target_hz=100 block=256",
+      "timebase_lines": 10
+    },
+    "fpe-b256-10hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5076,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "11",
+          "duration_ms": "1092",
+          "expected": "10",
+          "far_x10000": "11000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=256 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=11000 min_x10000=11000 max_x10000=11000 target_hz=10 block=256",
+      "timebase_lines": 10
+    },
+    "fpe-b4096-1000hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "116",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4444",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "117",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4483",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "116",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4444",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "116",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4444",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "118",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4521",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "116",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4444",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "116",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4444",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "116",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4444",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "117",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4483",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "116",
+          "duration_ms": "261",
+          "expected": "261",
+          "far_x10000": "4444",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=4096 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=4459 min_x10000=4444 max_x10000=4521 target_hz=1000 block=4096",
+      "timebase_lines": 10
+    },
+    "fpe-b4096-100hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "259",
+          "expected": "25",
+          "far_x10000": "4800",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "12",
+          "duration_ms": "260",
+          "expected": "26",
+          "far_x10000": "4615",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=4096 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=4633 min_x10000=4615 max_x10000=4800 target_hz=100 block=4096",
+      "timebase_lines": 10
+    },
+    "fpe-b4096-10hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 4430,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "259",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=4096 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=5000 min_x10000=5000 max_x10000=5000 target_hz=10 block=4096",
+      "timebase_lines": 10
+    },
+    "fpe-b512-1000hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "657",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10015",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "656",
+          "duration_ms": "656",
+          "expected": "656",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=512 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10001 min_x10000=10000 max_x10000=10015 target_hz=1000 block=512",
+      "timebase_lines": 10
+    },
+    "fpe-b512-100hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "649",
+          "expected": "64",
+          "far_x10000": "10156",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=512 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10156 min_x10000=10156 max_x10000=10156 target_hz=100 block=512",
+      "timebase_lines": 10
+    },
+    "fpe-b512-10hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5006,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "6",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "11667",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "11667",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "11667",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "11667",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "648",
+          "expected": "6",
+          "far_x10000": "11667",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=512 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10833 min_x10000=10000 max_x10000=11667 target_hz=10 block=512",
+      "timebase_lines": 10
+    },
+    "fpe-b64-1000hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "3803",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10003",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "3802",
+          "duration_ms": "3802",
+          "expected": "3802",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=64 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10003 target_hz=1000 block=64",
+      "timebase_lines": 10
+    },
+    "fpe-b64-100hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "375",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "375",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "376",
+          "duration_ms": "3759",
+          "expected": "375",
+          "far_x10000": "10027",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=64 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10021 min_x10000=10000 max_x10000=10027 target_hz=100 block=64",
+      "timebase_lines": 10
+    },
+    "fpe-b64-10hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "FPE",
+      "pass": true,
+      "raw_bytes": 5185,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "37",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10270",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10270",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "37",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10270",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10270",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "37",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "37",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10270",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "3756",
+          "expected": "37",
+          "far_x10000": "10270",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=2 block=64 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10162 min_x10000=10000 max_x10000=10270 target_hz=10 block=64",
+      "timebase_lines": 10
+    },
+    "original-b1024-1000hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5134,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "212",
+          "duration_ms": "212",
+          "expected": "212",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=1024 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10000 target_hz=1000 block=1024",
+      "timebase_lines": 10
+    },
+    "original-b1024-100hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "21",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "10500",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=1024 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10500 min_x10000=10500 max_x10000=10500 target_hz=100 block=1024",
+      "timebase_lines": 10
+    },
+    "original-b1024-10hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5078,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=1024 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10000 target_hz=10 block=1024",
+      "timebase_lines": 10
+    },
+    "original-b128-1000hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "245",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10041",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "244",
+          "duration_ms": "244",
+          "expected": "244",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=128 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10004 min_x10000=10000 max_x10000=10041 target_hz=1000 block=128",
+      "timebase_lines": 10
+    },
+    "original-b128-100hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "25",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10417",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "24",
+          "duration_ms": "241",
+          "expected": "24",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=128 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10041 min_x10000=10000 max_x10000=10417 target_hz=100 block=128",
+      "timebase_lines": 10
+    },
+    "original-b128-10hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5078,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "241",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=128 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=12000 min_x10000=10000 max_x10000=15000 target_hz=10 block=128",
+      "timebase_lines": 10
+    },
+    "original-b2048-1000hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "133",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6394",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "130",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6250",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "131",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6298",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "130",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6250",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "130",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6250",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "131",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6298",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "130",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6250",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "131",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6298",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "131",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6298",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "130",
+          "duration_ms": "208",
+          "expected": "208",
+          "far_x10000": "6250",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=2048 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=6283 min_x10000=6250 max_x10000=6394 target_hz=1000 block=2048",
+      "timebase_lines": 10
+    },
+    "original-b2048-100hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5138,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "14",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "7000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=2048 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=6550 min_x10000=6500 max_x10000=7000 target_hz=100 block=2048",
+      "timebase_lines": 10
+    },
+    "original-b2048-10hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5067,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=2048 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=6500 min_x10000=5000 max_x10000=10000 target_hz=10 block=2048",
+      "timebase_lines": 10
+    },
+    "original-b256-1000hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "227",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10044",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "226",
+          "duration_ms": "226",
+          "expected": "226",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=256 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10004 min_x10000=10000 max_x10000=10044 target_hz=1000 block=256",
+      "timebase_lines": 10
+    },
+    "original-b256-100hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "23",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10455",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "23",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10455",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "23",
+          "duration_ms": "223",
+          "expected": "22",
+          "far_x10000": "10455",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=256 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10136 min_x10000=10000 max_x10000=10455 target_hz=100 block=256",
+      "timebase_lines": 10
+    },
+    "original-b256-10hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5076,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "223",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=256 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=11000 min_x10000=10000 max_x10000=15000 target_hz=10 block=256",
+      "timebase_lines": 10
+    },
+    "original-b4096-1000hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 4118,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "206",
+          "expected": "206",
+          "far_x10000": "3155",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=4096 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=3155 min_x10000=3155 max_x10000=3155 target_hz=1000 block=4096",
+      "timebase_lines": 10
+    },
+    "original-b4096-100hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 4123,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "7",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "205",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=4096 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=3250 min_x10000=3000 max_x10000=3500 target_hz=100 block=4096",
+      "timebase_lines": 10
+    },
+    "original-b4096-10hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5041,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "0",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "0",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "0",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "0",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "0",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "0",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "0",
+          "duration_ms": "205",
+          "expected": "2",
+          "far_x10000": "0",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=4096 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=3000 min_x10000=0 max_x10000=5000 target_hz=10 block=4096",
+      "timebase_lines": 10
+    },
+    "original-b512-1000hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "217",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10046",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "216",
+          "duration_ms": "216",
+          "expected": "216",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=512 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10004 min_x10000=10000 max_x10000=10046 target_hz=1000 block=512",
+      "timebase_lines": 10
+    },
+    "original-b512-100hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "214",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=512 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10476 min_x10000=10476 max_x10000=10476 target_hz=100 block=512",
+      "timebase_lines": 10
+    },
+    "original-b512-10hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5076,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "213",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=512 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10500 min_x10000=10000 max_x10000=15000 target_hz=10 block=512",
+      "timebase_lines": 10
+    },
+    "original-b64-1000hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "282",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10036",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "281",
+          "duration_ms": "281",
+          "expected": "281",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=64 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10003 min_x10000=10000 max_x10000=10036 target_hz=1000 block=64",
+      "timebase_lines": 10
+    },
+    "original-b64-100hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "27",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "27",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "278",
+          "expected": "27",
+          "far_x10000": "10370",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=64 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10296 min_x10000=10000 max_x10000=10370 target_hz=100 block=64",
+      "timebase_lines": 10
+    },
+    "original-b64-10hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "Original",
+      "pass": true,
+      "raw_bytes": 4559,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "278",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=0 block=64 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=14000 min_x10000=10000 max_x10000=15000 target_hz=10 block=64",
+      "timebase_lines": 10
+    },
+    "prng-b1024-1000hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "222",
+          "duration_ms": "222",
+          "expected": "222",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=1024 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10000 target_hz=1000 block=1024",
+      "timebase_lines": 10
+    },
+    "prng-b1024-100hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "22",
+          "duration_ms": "219",
+          "expected": "21",
+          "far_x10000": "10476",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=1024 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10476 min_x10000=10476 max_x10000=10476 target_hz=100 block=1024",
+      "timebase_lines": 10
+    },
+    "prng-b1024-10hz": {
+      "block": 1024,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5078,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "219",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=1024 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=11000 min_x10000=10000 max_x10000=15000 target_hz=10 block=1024",
+      "timebase_lines": 10
+    },
+    "prng-b128-1000hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "905",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10011",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "904",
+          "duration_ms": "904",
+          "expected": "904",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=128 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10001 min_x10000=10000 max_x10000=10011 target_hz=1000 block=128",
+      "timebase_lines": 10
+    },
+    "prng-b128-100hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "90",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10112",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "90",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10112",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "89",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "89",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "89",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "89",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "89",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "89",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "89",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "90",
+          "duration_ms": "893",
+          "expected": "89",
+          "far_x10000": "10112",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=128 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10033 min_x10000=10000 max_x10000=10112 target_hz=100 block=128",
+      "timebase_lines": 10
+    },
+    "prng-b128-10hz": {
+      "block": 128,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 4825,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "9",
+          "duration_ms": "892",
+          "expected": "8",
+          "far_x10000": "11250",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=128 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=11250 min_x10000=11250 max_x10000=11250 target_hz=10 block=128",
+      "timebase_lines": 10
+    },
+    "prng-b2048-1000hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "133",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6303",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "136",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6445",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "135",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6398",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "134",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6351",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "134",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6351",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "135",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6398",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "135",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6398",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "135",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6398",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "134",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6351",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "132",
+          "duration_ms": "211",
+          "expected": "211",
+          "far_x10000": "6256",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=2048 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=6364 min_x10000=6256 max_x10000=6445 target_hz=1000 block=2048",
+      "timebase_lines": 10
+    },
+    "prng-b2048-100hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "14",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "7000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "14",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "7000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "13",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "6500",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "14",
+          "duration_ms": "209",
+          "expected": "20",
+          "far_x10000": "7000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=2048 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=6650 min_x10000=6500 max_x10000=7000 target_hz=100 block=2048",
+      "timebase_lines": 10
+    },
+    "prng-b2048-10hz": {
+      "block": 2048,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5063,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "209",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=2048 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=5000 min_x10000=5000 max_x10000=5000 target_hz=10 block=2048",
+      "timebase_lines": 10
+    },
+    "prng-b256-1000hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "392",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10026",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "391",
+          "duration_ms": "391",
+          "expected": "391",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=256 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10002 min_x10000=10000 max_x10000=10026 target_hz=1000 block=256",
+      "timebase_lines": 10
+    },
+    "prng-b256-100hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "39",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10263",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "39",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10263",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "39",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10263",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "39",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10263",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "38",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "39",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10263",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "39",
+          "duration_ms": "386",
+          "expected": "38",
+          "far_x10000": "10263",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=256 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10157 min_x10000=10000 max_x10000=10263 target_hz=100 block=256",
+      "timebase_lines": 10
+    },
+    "prng-b256-10hz": {
+      "block": 256,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5076,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "3",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "13333",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "13333",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "13333",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "13333",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "13333",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "4",
+          "duration_ms": "386",
+          "expected": "3",
+          "far_x10000": "13333",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=256 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=11999 min_x10000=10000 max_x10000=13333 target_hz=10 block=256",
+      "timebase_lines": 10
+    },
+    "prng-b4096-1000hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 4118,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "66",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3188",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "66",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3188",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "65",
+          "duration_ms": "207",
+          "expected": "207",
+          "far_x10000": "3140",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=4096 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=3149 min_x10000=3140 max_x10000=3188 target_hz=1000 block=4096",
+      "timebase_lines": 10
+    },
+    "prng-b4096-100hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 4120,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "7",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3500",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "6",
+          "duration_ms": "206",
+          "expected": "20",
+          "far_x10000": "3000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=4096 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=3400 min_x10000=3000 max_x10000=3500 target_hz=100 block=4096",
+      "timebase_lines": 10
+    },
+    "prng-b4096-10hz": {
+      "block": 4096,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5044,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "0",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "0",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "0",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "0",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "0",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "0",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "1",
+          "duration_ms": "206",
+          "expected": "2",
+          "far_x10000": "5000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=4096 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=3500 min_x10000=0 max_x10000=5000 target_hz=10 block=4096",
+      "timebase_lines": 10
+    },
+    "prng-b512-1000hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "259",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10039",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "258",
+          "duration_ms": "258",
+          "expected": "258",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=512 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10003 min_x10000=10000 max_x10000=10039 target_hz=1000 block=512",
+      "timebase_lines": 10
+    },
+    "prng-b512-100hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "26",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10400",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "26",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10400",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "25",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "25",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "25",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "25",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "25",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "26",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10400",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "26",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10400",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "26",
+          "duration_ms": "255",
+          "expected": "25",
+          "far_x10000": "10400",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=512 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10200 min_x10000=10000 max_x10000=10400 target_hz=100 block=512",
+      "timebase_lines": 10
+    },
+    "prng-b512-10hz": {
+      "block": 512,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5076,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "3",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "15000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2",
+          "duration_ms": "254",
+          "expected": "2",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=512 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=13000 min_x10000=10000 max_x10000=15000 target_hz=10 block=512",
+      "timebase_lines": 10
+    },
+    "prng-b64-1000hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 1000,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5325,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "2917",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10003",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "2916",
+          "duration_ms": "2916",
+          "expected": "2916",
+          "far_x10000": "10000",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=64 target_hz=1000 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10000 min_x10000=10000 max_x10000=10003 target_hz=1000 block=64",
+      "timebase_lines": 10
+    },
+    "prng-b64-100hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 100,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5142,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "289",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10035",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "289",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10035",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "288",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "288",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10000",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "288",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10000",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "288",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10000",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "288",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10000",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "288",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10000",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "288",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10000",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "289",
+          "duration_ms": "2883",
+          "expected": "288",
+          "far_x10000": "10035",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=64 target_hz=100 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10010 min_x10000=10000 max_x10000=10035 target_hz=100 block=64",
+      "timebase_lines": 10
+    },
+    "prng-b64-10hz": {
+      "block": 64,
+      "dwt_init": "FAR_DWT_INIT available=1 dwt_ctrl=0x40000001 sys_hz=110000000 tick_hz=1000 systick_load=109999 rcc_cr=0x0300056b rcc_cfgr=0x0000000f rcc_pllcfgr=0x39113701",
+      "far_status": "VALID_NUMERICAL",
+      "hz": 10,
+      "mode": "PRNG",
+      "pass": true,
+      "raw_bytes": 5050,
+      "round_lines": 10,
+      "rounds": [
+        {
+          "actual": "28",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10000",
+          "round": "1",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10000",
+          "round": "2",
+          "status": "0"
+        },
+        {
+          "actual": "28",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10000",
+          "round": "3",
+          "status": "0"
+        },
+        {
+          "actual": "29",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10357",
+          "round": "4",
+          "status": "0"
+        },
+        {
+          "actual": "29",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10357",
+          "round": "5",
+          "status": "0"
+        },
+        {
+          "actual": "29",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10357",
+          "round": "6",
+          "status": "0"
+        },
+        {
+          "actual": "29",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10357",
+          "round": "7",
+          "status": "0"
+        },
+        {
+          "actual": "29",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10357",
+          "round": "8",
+          "status": "0"
+        },
+        {
+          "actual": "29",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10357",
+          "round": "9",
+          "status": "0"
+        },
+        {
+          "actual": "29",
+          "duration_ms": "2880",
+          "expected": "28",
+          "far_x10000": "10357",
+          "round": "10",
+          "status": "0"
+        }
+      ],
+      "start": "FAR_START mode=1 block=64 target_hz=10 rounds=10 ns256=0x08040000-0x0807ffff",
+      "summary": "FAR_SUMMARY valid_rounds=10 mean_x10000=10249 min_x10000=10000 max_x10000=10357 target_hz=10 block=64",
+      "timebase_lines": 10
+    }
+  },
+  "created": "2026-11-05T02:00:00+0700",
+  "failed": {},
+  "version": 1
+}
