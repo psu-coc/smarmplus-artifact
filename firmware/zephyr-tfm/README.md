@@ -27,6 +27,15 @@ Shuffle modes (compile-time `ATTEST_SHUFFLE_MODE`):
 The master key `"MySecureKey123"` in the Secure partition and Non-Secure client is a
 **dummy evaluation key only** (not a production secret). Both sides must match.
 
+## Secure `UpdateCounter` order
+
+In `smarm_experiment/smarm_partition/smarm_partition.c`, `attest_update_counter()`
+runs immediately after `AuthReq` succeeds and before seed derivation, permutation /
+PRNG / FFX initialization, and block HMAC. That matches Algorithms 1–3 and the
+FreeRTOS placement in commit `3d7123a` (`UpdateCounter(ctr, chal)` in
+`firmware/freertos/Secure/Src/secure_nsc.c`). A failed `AuthReq` leaves
+`s_attest_ctr` unchanged. A later DMA-guard or internal abort does not roll it back.
+
 ## Layout in this folder
 
 ```
@@ -94,7 +103,10 @@ west flash -r openocd -d build-authreq
 |---|---|
 | (default: all off) | AuthReq single-task FAR/energy harness in `src/main.c` |
 | `-DATTEST_AUTH_NEG_TEST=1` | Four-case AuthReq negative suite before rounds |
-| `-DSMARM_MT1000_ENABLE=1` | 1000 Hz Sonar + Wheel + AuthReq formal DMR |
+| `-DSMARM_MT1000_ENABLE=1` | Sonar + Wheel + AuthReq formal DMR (rate from `SMARM_MT_HZ`) |
+| `-DSMARM_MT_HZ=<10\|100\|1000>` | DMR rate. Default `1000` is Dual wall 1.5 s. `10` is wall 30 s. Concurrent `100` is wall 10 s; wheel-only `100` is wall 30 s |
+| `-DSMARM_MT_WHEEL_ONLY=1` | Single-task Speed Sensor (`WheelTask` only; `SonarTask` is not started). Default `0` is concurrent Sonar + Wheel |
+| `-DSMARM_MT_NO_ATTEST=1` | `no-att` baseline: sensor tasks only, attest task not started |
 | `-DSMARM_FAR_ENABLE=1` | Standalone Gate 2 FAR workload |
 | `-DSMARM_RT_WORKLOAD_ENABLE=1` | Gate 3 Sonar/Wheel RT workload |
 | `-DSMARM_GATE1_ENABLE=1` | Isolated Gate 1 NS256 runtime harness |
@@ -141,6 +153,37 @@ python3 multitask_1000Hz1000Hz/run_mt1000.py
 python3 multitask_1000Hz1000Hz/analyze_mt1000.py
 ```
 
+### Single-task Speed Sensor DMR (`-DSMARM_MT_WHEEL_ONLY=1`)
+
+Table 1 of the revised manuscript. `SonarTask` is not created. `formal_dmr.csv`
+keeps the concurrent schema and records `sonar_n=0`. Pair the flag with
+`-DSMARM_MT1000_ENABLE=1` and one of:
+
+| Profile | Extra flags | Window |
+|---|---|---|
+| Wheel10 | `-DSMARM_MT_HZ=10` | 30 s |
+| Wheel100 | `-DSMARM_MT_HZ=100` | 30 s |
+| Wheel1000 | `-DSMARM_MT_HZ=1000` | 3 s |
+
+`no-att` adds `-DSMARM_MT_NO_ATTEST=1` (the image may still be built at `B=1024`).
+SMARM `original` is `-DATTEST_SHUFFLE_MODE=0` with `-DATTEST_BLOCK_SIZE` in
+`{1024,2048,4096}`. Leave `-DSMARM_MT_WHEEL_ONLY=0` for Appendix C concurrent
+Sonar + Speed builds (10 Hz / wall 30 s, 100 Hz / wall 10 s, 1000 Hz / wall 1.5 s).
+
+```bash
+west build -b nucleo_l552ze_q/stm32l552xx/ns -d build-wheel -p always \
+  samples/tfm_integration/smarm_experiment -- \
+  -DSMARM_MT1000_ENABLE=1 \
+  -DSMARM_MT_WHEEL_ONLY=1 \
+  -DSMARM_MT_HZ=100 \
+  -DSMARM_MT_NO_ATTEST=0 \
+  -DATTEST_NS_256K_REGION=1 \
+  -DATTEST_SHUFFLE_MODE=0 \
+  -DATTEST_BLOCK_SIZE=1024 \
+  -DATTEST_DMA_GUARD=1 \
+  -DATTEST_AUTH_NEG_TEST=0
+```
+
 ## Finalized logs packaged with this artifact
 
 | Dataset | Path | Cells |
@@ -151,3 +194,16 @@ python3 multitask_1000Hz1000Hz/analyze_mt1000.py
 | Energy summary | `logs/zephyr/energy_fnb58/` | CSV + Markdown |
 | DMR UART | `logs/zephyr/dmr_1000Hz1000Hz/raw/` | 9 |
 | DMR summary | `logs/zephyr/dmr_1000Hz1000Hz/` | CSV + Markdown |
+| Appendix C Dual 10/100 Hz | `logs/zephyr/zephyr_dmr_gap_fill/` | 20 UART cells + `SUMMARY.md` |
+| Table 1 Wheel-only DMR | `logs/zephyr/zephyr_single_wheel_dmr/` | 12 UART cells + `SUMMARY.md` |
+| Table 3 runtime @ 1000 Hz | `logs/zephyr/zephyr_runtime_1000hz/` | 21 cells, \(B=64..4096\), three modes |
+| Table 4 energy @ \(B=1024\) | `logs/zephyr/energy_fnb58/` | 3 modes (also summarized in `zephyr_runtime_1000hz/SUMMARY.md`) |
+
+### What those new summaries contain
+
+- **Table 1** (`zephyr_single_wheel_dmr/SUMMARY.md`): Speed Sensor DMR for `no-att` and SMARM `original`. At \(B=1024\) every rate is DMR 0.0000. At 10 Hz, \(B=2048/4096\) DMR is 0.9896 / 0.9898. At 100 Hz, 0.9990 / 0.9990. At 1000 Hz, 0.9974 / 0.9979.
+- **Table 3** (`zephyr_runtime_1000hz/SUMMARY.md`): end-to-end runtime means (ms) at 1000 Hz. SMARM \(B=64..4096\): 289, 248, 227, 217, 212, 208, 206. SMARM+PRNG: 3236, 985, 412, 264, 224, 211, 207. SMARM+FPE: 3834, 2020, 1113, 660, 433, 319, 261. Std is 0.00 ms on every cell.
+- **Table 4** (`energy_fnb58/`, repeated in the runtime summary): gross board energy at \(B=1024\) is 68.805 mJ (SMARM), 72.662 mJ (SMARM+PRNG, +5.61%), 141.989 mJ (SMARM+FPE, +106.36%).
+- **Appendix C** (`zephyr_dmr_gap_fill/SUMMARY.md` plus existing `dmr_1000Hz1000Hz/`): concurrent Sonar + Speed at 10 Hz and 100 Hz for `no-att` and all three shuffle modes at \(B \in \{1024,2048,4096\}\). The 1000 Hz block of that summary points at the existing Dual-1000 logs and was not re-run.
+
+Jitter captures are not part of this package. Keep them in a `jitter_local_archive/` directory outside the repo.

@@ -82,7 +82,13 @@ set(SMARM_FAR_TARGET_HZ 1000 CACHE STRING
 set(SMARM_GATE1_ENABLE 0 CACHE STRING
     "Enable isolated Gate 1 NS256 runtime harness")
 set(SMARM_MT1000_ENABLE 0 CACHE STRING
-    "Enable the 1000Hz1000Hz Sonar + Wheel + AuthReq PHASE3 formal DMR harness")
+    "Enable the Sonar + Wheel + AuthReq PHASE3 formal DMR harness")
+set(SMARM_MT_HZ 1000 CACHE STRING
+    "DMR sensor rate: 10, 100, or 1000 (wall depends on SMARM_MT_WHEEL_ONLY)")
+set(SMARM_MT_NO_ATTEST 0 CACHE STRING
+    "1 = sensor DMR only (no-att baseline); 0 = concurrent AuthReq attest task")
+set(SMARM_MT_WHEEL_ONLY 0 CACHE STRING
+    "1 = Speed Sensor (Wheel) alone; 0 = concurrent Sonar + Wheel")
 
 target_sources(app PRIVATE
   src/main.c
@@ -116,6 +122,9 @@ target_compile_definitions(app
       SMARM_FAR_TARGET_HZ=${SMARM_FAR_TARGET_HZ}
       SMARM_GATE1_ENABLE=${SMARM_GATE1_ENABLE}
       SMARM_MT1000_ENABLE=${SMARM_MT1000_ENABLE}
+      SMARM_MT_HZ=${SMARM_MT_HZ}
+      SMARM_MT_NO_ATTEST=${SMARM_MT_NO_ATTEST}
+      SMARM_MT_WHEEL_ONLY=${SMARM_MT_WHEEL_ONLY}
       ATTEST_NS_256K_REGION=${ATTEST_NS_256K_REGION}
       ATTEST_SHUFFLE_MODE=${ATTEST_SHUFFLE_MODE}
       ATTEST_BLOCK_SIZE=${ATTEST_BLOCK_SIZE}U

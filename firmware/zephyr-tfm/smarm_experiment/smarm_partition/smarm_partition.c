@@ -135,6 +135,12 @@ static int attest_auth_req(const uint8_t k_req[SMARM_SHA256_SIZE], uint64_t chal
 	return (diff == 0U) ? 1 : 0;
 }
 
+/* UpdateCounter(ctr, chal): monotonic counter becomes the accepted challenge. */
+static void attest_update_counter(uint64_t *ctr, uint64_t chal)
+{
+	*ctr = chal;
+}
+
 static int32_t SECURE_ShuffledHMAC_secure(uint8_t *out_digest,
 					  const SECURE_AttestRequest_t *req_s,
 					  SECURE_AttestReport_t *report)
@@ -162,6 +168,12 @@ static int32_t SECURE_ShuffledHMAC_secure(uint8_t *out_digest,
 		report_fail(out_digest, report, ATTEST_ERR_AUTH, ATTEST_AUTH_FAIL_CODE);
 		return ATTEST_ERR_AUTH;
 	}
+	/*
+	 * UpdateCounter(ctr, chal): advance the monotonic counter immediately after
+	 * AuthReq succeeds and before seed/permutation/PRNG/FFX init or block hashing
+	 * (Algorithms 1--3). Failed AuthReq leaves ctr unchanged (above).
+	 */
+	attest_update_counter(&s_attest_ctr, req_s->chal);
 
 	smarm_derive_challenge_material(key16, iv16, s_k_prp, chal_be, ATTEST_CHAL_SIZE);
 	attest_enable_dwt();
@@ -266,7 +278,6 @@ static int32_t SECURE_ShuffledHMAC_secure(uint8_t *out_digest,
 	hmac_sha256_finalize(&hmac, NULL, 0);
 	memcpy(out_digest, hmac.digest, ATTEST_DIGEST_SIZE);
 	memset(&hmac, 0, sizeof(hmac));
-	s_attest_ctr = req_s->chal;
 
 	report->rc = ATTEST_OK;
 #if ATTEST_DMA_GUARD

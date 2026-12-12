@@ -1,0 +1,216 @@
+22:46:38 preflight written
+22:46:38 preflight written
+22:47:33 hz10_no-att: build rc=0 (55s)
+22:47:33 hz10_no-att: build rc=0 (55s)
+22:47:58   capturing 1208 bytes, quiet 3s
+22:47:58   capturing 1208 bytes, quiet 3s
+22:48:08   capturing 1208 bytes, quiet 13s
+22:48:08   capturing 1208 bytes, quiet 13s
+22:48:18   capturing 1208 bytes, quiet 23s
+22:48:18   capturing 1208 bytes, quiet 23s
+22:48:28   capturing 8864 bytes, quiet 0s
+22:48:28   capturing 8864 bytes, quiet 0s
+22:48:32 hz10_no-att: attempt 1 OK reset_rc=0 reason=dmr_done complete (59s)
+22:48:32 hz10_no-att: attempt 1 OK reset_rc=0 reason=dmr_done complete (59s)
+22:49:25 hz10_original_b1024: build rc=0 (53s)
+22:49:25 hz10_original_b1024: build rc=0 (53s)
+22:49:51   capturing 1249 bytes, quiet 3s
+22:49:51   capturing 1249 bytes, quiet 3s
+22:50:01   capturing 1249 bytes, quiet 13s
+22:50:01   capturing 1249 bytes, quiet 13s
+22:50:11   capturing 1249 bytes, quiet 23s
+22:50:11   capturing 1249 bytes, quiet 23s
+22:50:21   capturing 8985 bytes, quiet 0s
+22:50:21   capturing 8985 bytes, quiet 0s
+22:50:24 hz10_original_b1024: attempt 1 OK reset_rc=0 reason=dmr_done complete (59s)
+22:50:24 hz10_original_b1024: attempt 1 OK reset_rc=0 reason=dmr_done complete (59s)
+22:51:17 hz10_original_b2048: build rc=0 (53s)
+22:51:17 hz10_original_b2048: build rc=0 (53s)
+22:51:43   capturing 1249 bytes, quiet 3s
+22:51:43   capturing 1249 bytes, quiet 3s
+22:51:53   capturing 1249 bytes, quiet 13s
+22:51:53   capturing 1249 bytes, quiet 13s
+22:52:03   capturing 1249 bytes, quiet 23s
+22:52:03   capturing 1249 bytes, quiet 23s
+22:52:13   capturing 8148 bytes, quiet 0s
+22:52:13   capturing 8148 bytes, quiet 0s
+22:52:15 hz10_original_b2048: attempt 1 FAIL reset_rc=0 reason=dmr_done wheel_n_gate=192 not in [280,320] (57s)
+22:52:15 hz10_original_b2048: attempt 1 FAIL reset_rc=0 reason=dmr_done wheel_n_gate=192 not in [280,320] (57s)
+22:52:15 hz10_original_b2048: incomplete, retrying once
+22:52:15 hz10_original_b2048: incomplete, retrying once
+22:52:40   capturing 1249 bytes, quiet 3s
+22:52:40   capturing 1249 bytes, quiet 3s
+22:52:50   capturing 1249 bytes, quiet 13s
+22:52:50   capturing 1249 bytes, quiet 13s
+22:53:00   capturing 1249 bytes, quiet 23s
+22:53:00   capturing 1249 bytes, quiet 23s
+22:53:10   capturing 8247 bytes, quiet 0s
+22:53:10   capturing 8247 bytes, quiet 0s
+22:53:12 hz10_original_b2048: attempt 2 FAIL reset_rc=0 reason=dmr_done wheel_n_gate=192 not in [280,320] (58s)
+22:53:12 FAIL cell hz=10 mode=original B=2048
+22:53:12 hz10_original_b2048: attempt 2 FAIL reset_rc=0 reason=dmr_done wheel_n_gate=192 not in [280,320] (58s)
+22:53:12 FAIL cell hz=10 mode=original B=2048
+22:53:39 preflight written
+22:53:39 preflight written
+22:53:39 hz10_no-att: existing capture OK, skipping rebuild (complete)
+22:53:39 hz10_no-att: existing capture OK, skipping rebuild (complete)
+22:53:39 hz10_original_b1024: existing capture OK, skipping rebuild (complete)
+22:53:39 hz10_original_b1024: existing capture OK, skipping rebuild (complete)
+22:53:56 hz10_original_b2048: build rc=0 (16s)
+22:53:56 hz10_original_b2048: build rc=0 (16s)
+22:54:22   capturing 1249 bytes, quiet 3s
+22:54:22   capturing 1249 bytes, quiet 3s
+22:54:32   capturing 1249 bytes, quiet 13s
+22:54:32   capturing 1249 bytes, quiet 13s
+22:54:42   capturing 1249 bytes, quiet 23s
+22:54:42   capturing 1249 bytes, quiet 23s
+22:54:52   capturing 8310 bytes, quiet 0s
+22:54:52   capturing 8310 bytes, quiet 0s
+22:54:54 hz10_original_b2048: attempt 1 OK reset_rc=0 reason=dmr_done complete (59s)
+22:54:54 hz10_original_b2048: attempt 1 OK reset_rc=0 reason=dmr_done complete (59s)
+22:55:41 hz10_original_b4096: build rc=0 (46s)
+22:55:41 hz10_original_b4096: build rc=0 (46s)
+22:56:06   capturing 1249 bytes, quiet 3s
+22:56:06   capturing 1249 bytes, quiet 3s
+22:56:16   capturing 1249 bytes, quiet 13s
+22:56:16   capturing 1249 bytes, quiet 13s
+22:56:26   capturing 1249 bytes, quiet 23s
+22:56:26   capturing 1249 bytes, quiet 23s
+22:56:36   capturing 8525 bytes, quiet 0s
+22:56:36   capturing 8525 bytes, quiet 0s
+22:56:37 hz10_original_b4096: attempt 1 OK reset_rc=0 reason=dmr_done complete (57s)
+22:56:37 hz10_original_b4096: attempt 1 OK reset_rc=0 reason=dmr_done complete (57s)
+22:57:30 hz100_no-att: build rc=0 (53s)
+22:57:30 hz100_no-att: build rc=0 (53s)
+22:57:55   capturing 1208 bytes, quiet 3s
+22:57:55   capturing 1208 bytes, quiet 3s
+22:58:05   capturing 1208 bytes, quiet 13s
+22:58:05   capturing 1208 bytes, quiet 13s
+22:58:15   capturing 1208 bytes, quiet 23s
+22:58:15   capturing 1208 bytes, quiet 23s
+22:58:25   capturing 8582 bytes, quiet 0s
+22:58:25   capturing 8582 bytes, quiet 0s
+22:58:35   capturing 123973 bytes, quiet 0s
+22:58:35   capturing 123973 bytes, quiet 0s
+22:58:45   capturing 239377 bytes, quiet 0s
+22:58:45   capturing 239377 bytes, quiet 0s
+22:58:56 hz100_no-att: attempt 1 OK reset_rc=0 reason=dmr_done complete (85s)
+22:58:56 hz100_no-att: attempt 1 OK reset_rc=0 reason=dmr_done complete (85s)
+22:59:51 hz100_original_b1024: build rc=0 (55s)
+22:59:51 hz100_original_b1024: build rc=0 (55s)
+23:00:16   capturing 1192 bytes, quiet 3s
+23:00:16   capturing 1192 bytes, quiet 3s
+23:00:26   capturing 1192 bytes, quiet 13s
+23:00:26   capturing 1192 bytes, quiet 13s
+23:00:36   capturing 1192 bytes, quiet 23s
+23:00:36   capturing 1192 bytes, quiet 23s
+23:00:46   capturing 7400 bytes, quiet 0s
+23:00:46   capturing 7400 bytes, quiet 0s
+23:00:56   capturing 122775 bytes, quiet 0s
+23:00:56   capturing 122775 bytes, quiet 0s
+23:01:06   capturing 238192 bytes, quiet 0s
+23:01:06   capturing 238192 bytes, quiet 0s
+23:01:17 hz100_original_b1024: attempt 1 OK reset_rc=0 reason=dmr_done complete (86s)23:01:17 hz100_original_b1024: attempt 1 OK reset_rc=0 reason=dmr_done complete (86s)
+
+23:02:09 hz100_original_b2048: build rc=0 (52s)
+23:02:09 hz100_original_b2048: build rc=0 (52s)
+23:02:34   capturing 1249 bytes, quiet 3s
+23:02:34   capturing 1249 bytes, quiet 3s
+23:02:44   capturing 1249 bytes, quiet 13s
+23:02:44   capturing 1249 bytes, quiet 13s
+23:02:54   capturing 1249 bytes, quiet 23s
+23:02:54   capturing 1249 bytes, quiet 23s
+23:03:04   capturing 7275 bytes, quiet 0s
+23:03:04   capturing 7275 bytes, quiet 0s
+23:03:14   capturing 122671 bytes, quiet 0s
+23:03:14   capturing 122671 bytes, quiet 0s
+23:03:24 hz100_original_b2048: attempt 1 OK reset_rc=0 reason=dmr_done complete (74s)
+23:03:24 hz100_original_b2048: attempt 1 OK reset_rc=0 reason=dmr_done complete (74s)
+23:04:17 hz100_original_b4096: build rc=0 (53s)
+23:04:17 hz100_original_b4096: build rc=0 (53s)
+23:04:43   capturing 1249 bytes, quiet 3s
+23:04:43   capturing 1249 bytes, quiet 3s
+23:04:53   capturing 1249 bytes, quiet 13s
+23:04:53   capturing 1249 bytes, quiet 13s
+23:05:03   capturing 1249 bytes, quiet 23s
+23:05:03   capturing 1249 bytes, quiet 23s
+23:05:13   capturing 8874 bytes, quiet 0s
+23:05:13   capturing 8874 bytes, quiet 0s
+23:05:22 hz100_original_b4096: attempt 1 OK reset_rc=0 reason=dmr_done complete (65s)
+23:05:22 hz100_original_b4096: attempt 1 OK reset_rc=0 reason=dmr_done complete (65s)
+23:06:16 hz1000_no-att: build rc=0 (54s)
+23:06:16 hz1000_no-att: build rc=0 (54s)
+23:06:41   capturing 1204 bytes, quiet 3s
+23:06:41   capturing 1204 bytes, quiet 3s
+23:06:51   capturing 88726 bytes, quiet 0s
+23:06:51   capturing 88726 bytes, quiet 0s
+23:07:01   capturing 204062 bytes, quiet 0s
+23:07:01   capturing 204062 bytes, quiet 0s
+23:07:11   capturing 319416 bytes, quiet 0s
+23:07:11   capturing 319416 bytes, quiet 0s
+23:07:13 hz1000_no-att: attempt 1 OK reset_rc=0 reason=dmr_done complete (57s)
+23:07:13 hz1000_no-att: attempt 1 OK reset_rc=0 reason=dmr_done complete (57s)
+23:08:06 hz1000_original_b1024: build rc=0 (53s)
+23:08:06 hz1000_original_b1024: build rc=0 (53s)
+23:08:31   capturing 1245 bytes, quiet 3s
+23:08:31   capturing 1245 bytes, quiet 3s
+23:08:41   capturing 85973 bytes, quiet 0s
+23:08:41   capturing 85973 bytes, quiet 0s
+23:08:51   capturing 201436 bytes, quiet 0s
+23:08:51   capturing 201436 bytes, quiet 0s
+23:09:01   capturing 316881 bytes, quiet 0s
+23:09:01   capturing 316881 bytes, quiet 0s
+23:09:03 hz1000_original_b1024: attempt 1 OK reset_rc=0 reason=dmr_done complete (57s)
+23:09:03 hz1000_original_b1024: attempt 1 OK reset_rc=0 reason=dmr_done complete (57s)
+23:09:56 hz1000_original_b2048: build rc=0 (53s)
+23:09:56 hz1000_original_b2048: build rc=0 (53s)
+23:10:22   capturing 1245 bytes, quiet 3s
+23:10:22   capturing 1245 bytes, quiet 3s
+23:10:32   capturing 86478 bytes, quiet 0s
+23:10:32   capturing 86478 bytes, quiet 0s
+23:10:42   capturing 201859 bytes, quiet 0s
+23:10:42   capturing 201859 bytes, quiet 0s
+23:10:43 hz1000_original_b2048: attempt 1 OK reset_rc=0 reason=dmr_done complete (47s)23:10:43 hz1000_original_b2048: attempt 1 OK reset_rc=0 reason=dmr_done complete (47s)
+
+23:11:38 hz1000_original_b4096: build rc=0 (55s)
+23:11:38 hz1000_original_b4096: build rc=0 (55s)
+23:12:04   capturing 1188 bytes, quiet 3s
+23:12:04   capturing 1188 bytes, quiet 3s
+23:12:14   capturing 87467 bytes, quiet 0s
+23:12:14   capturing 87467 bytes, quiet 0s
+23:12:16 hz1000_original_b4096: attempt 1 OK reset_rc=0 reason=dmr_done complete (38s)23:12:16 hz1000_original_b4096: attempt 1 OK reset_rc=0 reason=dmr_done complete (38s)
+
+# Zephyr/TF-M AuthReq single-task Speed Sensor (Wheel) DMR
+
+Harness: `SMARM_MT1000_ENABLE=1` + `SMARM_MT_WHEEL_ONLY=1` (SonarTask not started). `formal_dmr.csv` schema unchanged; `sonar_n=0`. DMR = missed/eligible with missed = late + incomplete_miss + instr_lost. Censored is not a miss. No `.tex` edits. Concurrent Dual logs were not modified.
+
+## 10 Hz, wall 30 s (Wheel10)
+
+| Mode | B | Speed eligible | Speed ontime | Speed missed | Speed censored | Speed DMR |
+|---|---:|---:|---:|---:|---:|---:|
+| no-att | - | 299 | 299 | 0 | 2 | 0.0000 |
+| original | 1024 | 299 | 299 | 0 | 2 | 0.0000 |
+| original | 2048 | 192 | 2 | 190 | 0 | 0.9896 |
+| original | 4096 | 98 | 1 | 97 | 0 | 0.9898 |
+
+## 100 Hz, wall 30 s (Wheel100)
+
+| Mode | B | Speed eligible | Speed ontime | Speed missed | Speed censored | Speed DMR |
+|---|---:|---:|---:|---:|---:|---:|
+| no-att | - | 2999 | 2999 | 0 | 2 | 0.0000 |
+| original | 1024 | 2999 | 2999 | 0 | 2 | 0.0000 |
+| original | 2048 | 1913 | 2 | 1911 | 0 | 0.9990 |
+| original | 4096 | 972 | 1 | 971 | 0 | 0.9990 |
+
+## 1000 Hz, wall 3 s (Wheel1000)
+
+| Mode | B | Speed eligible | Speed ontime | Speed missed | Speed censored | Speed DMR |
+|---|---:|---:|---:|---:|---:|---:|
+| no-att | - | 2998 | 2998 | 0 | 2 | 0.0000 |
+| original | 1024 | 2998 | 2998 | 0 | 2 | 0.0000 |
+| original | 2048 | 1921 | 5 | 1916 | 0 | 0.9974 |
+| original | 4096 | 971 | 2 | 969 | 0 | 0.9979 |
+
+
+23:12:16 done: 12/12 OK, fails=0
+23:12:16 done: 12/12 OK, fails=0

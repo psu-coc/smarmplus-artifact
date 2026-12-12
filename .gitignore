@@ -20,6 +20,7 @@ __pycache__/
 scripts/**/out/
 
 # Host-only jitter archives must stay out of the public artifact.
+# Jitter was removed from the manuscript; keep captures outside this repo.
 jitter_local_archive/
 **/jitter_local_archive/
 
@@ -40,4 +41,14 @@ jitter_local_archive/
 logs/**/secure_dis.txt
 logs/**/*_dis.txt
 logs/**/*_nm.txt
+
+# Local Zephyr campaign build products (UART raw/ and summaries stay tracked).
+logs/zephyr/**/artifacts/**
+logs/zephyr/**/builds/**
+logs/zephyr/**/__pycache__/
+logs/zephyr/**/*.build.log
+logs/zephyr/**/*.flash*.log
+
+# Jitter outputs under logs/ stay local (manuscript no longer reports jitter).
+logs/**/*jitter*
 

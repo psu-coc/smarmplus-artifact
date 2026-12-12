@@ -85,7 +85,7 @@ AuthReq, before any shuffle or evidence HMAC:
 2. If `chal <= s_attest_ctr`, fail.
 3. Else compute `HMAC-SHA256(k_req, chal_be)` and compare all 32 bytes with `token` by OR of XOR (no early exit).
 4. On failure: zero the digest, set `report->sau_config_avg_cycles = 0xBAD00007`, return `ATTEST_ERR_AUTH` (-7). Do **not** change `s_attest_ctr`.
-5. On success, continue. Set `s_attest_ctr = chal` only after `hmac_sha256_finalize` of the evidence and the digest copy, immediately before returning `ATTEST_OK` (0).
+5. On success, immediately call `UpdateCounter` (`s_attest_ctr = chal`) before seed, permutation, PRNG, or FFX initialization and before block hashing (Algorithms 1–3). A later DMA or internal failure does not roll the counter back.
 
 Return codes also used by the UART mapper:
 
@@ -113,7 +113,7 @@ After AuthReq succeeds:
    - `HMAC update` of that block.
    - Read `DWT->CYCCNT` (or the TF-M equivalent cycle counter) across that IRQ-off window only.
    - Enable IRQ.
-4. Finalize HMAC, copy the 32-byte digest out, wipe the HMAC context, then `s_attest_ctr = chal`.
+4. Finalize HMAC, copy the 32-byte digest out, and wipe the HMAC context. `UpdateCounter` already ran immediately after AuthReq succeeded.
 
 `t_disabled` is the mean and max of those per-block IRQ-off cycle spans. Convert with `µs = cycles / 110` at 110 MHz. Do not include AuthReq, order generation, or token generation in `t_disabled`.
 

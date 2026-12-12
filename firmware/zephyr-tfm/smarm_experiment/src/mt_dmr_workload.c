@@ -36,14 +36,90 @@
 BUILD_ASSERT(CONFIG_SYS_CLOCK_TICKS_PER_SEC == 1000,
 	     "DMR release map assumes a 1 ms kernel tick");
 
+/*
+ * Default (SMARM_MT_HZ=1000, SMARM_MT_NO_ATTEST=0, SMARM_MT_WHEEL_ONLY=0)
+ * is the finalized dual 1000Hz1000Hz wall15 cell. Dual 10 Hz / wall30 and
+ * dual 100 Hz / wall10 reuse the same release map and formal_dmr.csv schema.
+ *
+ * SMARM_MT_WHEEL_ONLY=1 drops SonarTask and uses FreeRTOS single-task Wheel
+ * observation windows: 10 Hz / 30 s, 100 Hz / 30 s, 1000 Hz / 3 s.
+ */
+#ifndef SMARM_MT_HZ
+#define SMARM_MT_HZ 1000
+#endif
+#ifndef SMARM_MT_NO_ATTEST
+#define SMARM_MT_NO_ATTEST 0
+#endif
+#ifndef SMARM_MT_WHEEL_ONLY
+#define SMARM_MT_WHEEL_ONLY 0
+#endif
+
+#if SMARM_MT_WHEEL_ONLY
+#if SMARM_MT_HZ == 1000
+#define RT_PROFILE_NAME        "Wheel1000"
+#define RT_RUN_NAME            "wall3"
+#define RT_PERIOD_MS           1U
+#define RT_OBS_DURATION_US     3000000U
+#define RT_OBS_NOMINAL_JOBS    3000U
+#define RT_JOB_CAP             3100U
+#elif SMARM_MT_HZ == 100
+#define RT_PROFILE_NAME        "Wheel100"
+#define RT_RUN_NAME            "wall30"
+#define RT_PERIOD_MS           10U
+#define RT_OBS_DURATION_US     30000000U
+#define RT_OBS_NOMINAL_JOBS    3000U
+#define RT_JOB_CAP             3100U
+#elif SMARM_MT_HZ == 10
+#define RT_PROFILE_NAME        "Wheel10"
+#define RT_RUN_NAME            "wall30"
+#define RT_PERIOD_MS           100U
+#define RT_OBS_DURATION_US     30000000U
+#define RT_OBS_NOMINAL_JOBS    300U
+#define RT_JOB_CAP             360U
+#else
+#error "SMARM_MT_HZ must be 10, 100, or 1000"
+#endif
+#define OBS_READY_MASK         2U
+#define OBS_DONE_MASK          2U
+#define RT_SONAR_JOB_CAP       1U
+#else /* concurrent Sonar + Wheel */
+#if SMARM_MT_HZ == 1000
 #define RT_PROFILE_NAME        "1000Hz1000Hz"
 #define RT_RUN_NAME            "wall15"
 #define RT_PERIOD_MS           1U
-#define RT_PERIOD_US           (RT_PERIOD_MS * 1000U)
-#define RT_OBS_WARMUP_US       2000000U
 #define RT_OBS_DURATION_US     1500000U
 #define RT_OBS_NOMINAL_JOBS    1500U
 #define RT_JOB_CAP             1600U
+#elif SMARM_MT_HZ == 100
+#define RT_PROFILE_NAME        "100Hz100Hz"
+#define RT_RUN_NAME            "wall10"
+#define RT_PERIOD_MS           10U
+#define RT_OBS_DURATION_US     10000000U
+#define RT_OBS_NOMINAL_JOBS    1000U
+#define RT_JOB_CAP             1100U
+#elif SMARM_MT_HZ == 10
+#define RT_PROFILE_NAME        "10Hz10Hz"
+#define RT_RUN_NAME            "wall30"
+#define RT_PERIOD_MS           100U
+#define RT_OBS_DURATION_US     30000000U
+#define RT_OBS_NOMINAL_JOBS    300U
+#define RT_JOB_CAP             360U
+#else
+#error "SMARM_MT_HZ must be 10, 100, or 1000"
+#endif
+#define OBS_READY_MASK         3U
+#define OBS_DONE_MASK          3U
+#define RT_SONAR_JOB_CAP       RT_JOB_CAP
+#endif /* SMARM_MT_WHEEL_ONLY */
+
+#if SMARM_MT_NO_ATTEST
+#define MT_SHUFFLE_NAME "no-att"
+#else
+#define MT_SHUFFLE_NAME ATTEST_SHUFFLE_MODE_NAME
+#endif
+
+#define RT_PERIOD_US           (RT_PERIOD_MS * 1000U)
+#define RT_OBS_WARMUP_US       2000000U
 #define RT_OBS_BINS            ((RT_OBS_DURATION_US + 999999U) / 1000000U)
 #define RT_SONAR_D_US          RT_PERIOD_US
 #define RT_WHEEL_D_COMPUTE_US  1000U
@@ -64,8 +140,10 @@ BUILD_ASSERT(DT_NODE_HAS_STATUS(TIM2_COUNTER_NODE, okay),
 	     "multi-task harness requires the TIM2 counter");
 static const struct device *const tim2 = DEVICE_DT_GET(TIM2_COUNTER_NODE);
 
+#if !SMARM_MT_WHEEL_ONLY
 static const struct gpio_dt_spec sonar_sig =
 	GPIO_DT_SPEC_GET_BY_IDX(DT_PATH(zephyr_user), gpios, 0);
+#endif
 static const struct gpio_dt_spec wheel_in =
 	GPIO_DT_SPEC_GET_BY_IDX(DT_PATH(zephyr_user), gpios, 1);
 static struct gpio_callback wheel_cb;
@@ -97,7 +175,7 @@ static __noinit struct {
 } g_dmr_boot_store;
 static uint32_t g_dmr_boot_count;
 
-static dmr_job_rec_t g_dmr_sonar[RT_JOB_CAP];
+static dmr_job_rec_t g_dmr_sonar[RT_SONAR_JOB_CAP];
 static dmr_job_rec_t g_dmr_wheel[RT_JOB_CAP];
 static volatile uint32_t g_sonar_n, g_wheel_n;
 static volatile uint32_t g_sonar_ovf, g_wheel_ovf;
@@ -267,7 +345,8 @@ static void obs_sync_t0(uint32_t ready_bit)
 	unsigned int key = irq_lock();
 
 	g_obs_ready |= ready_bit;
-	if (((g_obs_ready & 3U) == 3U) && (g_obs_epoch == 0U)) {
+	if (((g_obs_ready & OBS_READY_MASK) == OBS_READY_MASK) &&
+	    (g_obs_epoch == 0U)) {
 		g_obs_epoch = us_now();
 		g_obs_t0 = g_obs_epoch + RT_OBS_WARMUP_US;
 		g_obs_tend = g_obs_t0 + RT_OBS_DURATION_US;
@@ -369,6 +448,7 @@ static void dmr_store(dmr_job_rec_t *buf, volatile uint32_t *n,
 	}
 }
 
+#if !SMARM_MT_WHEEL_ONLY
 /* Trigger stub (not a ranging measurement): 2 us low, 20 us high, one sample. */
 static void us_sonar_sched_stub(void)
 {
@@ -381,6 +461,7 @@ static void us_sonar_sched_stub(void)
 	(void)gpio_pin_configure_dt(&sonar_sig, GPIO_INPUT);
 	(void)gpio_pin_get_dt(&sonar_sig);
 }
+#endif
 
 static void wheel_isr(const struct device *port, struct gpio_callback *cb, uint32_t pins)
 {
@@ -428,7 +509,8 @@ static void dump_csv_rows(const char *task, const dmr_job_rec_t *buf, uint32_t n
 
 static void phase2_try_dump_csv(void)
 {
-	if ((atomic_get(&g_done_mask) & 3) != 3 || !atomic_cas(&g_dumped, 0, 1)) {
+	if ((atomic_get(&g_done_mask) & OBS_DONE_MASK) != OBS_DONE_MASK ||
+	    !atomic_cas(&g_dumped, 0, 1)) {
 		return;
 	}
 	g_wall_end_us = g_obs_tend;
@@ -459,7 +541,7 @@ static void phase2_try_dump_csv(void)
 	       "USE_SAU=%u USE_SNAP=%u |M|=0x%lX attest_rounds=%lu "
 	       "rounds_at_stop=%lu rounds_boundary=%lu incomplete=%lu "
 	       "tdis_avg=%lu tdis_max=%lu last_round_ms=%lu\n",
-	       RT_PROFILE_NAME, RT_RUN_NAME, ATTEST_SHUFFLE_MODE_NAME,
+	       RT_PROFILE_NAME, RT_RUN_NAME, MT_SHUFFLE_NAME,
 	       (unsigned)ATTEST_BLOCK_SIZE, (unsigned)ATTEST_IRQ_HMAC_MASK, 0U, 0U,
 	       (unsigned long)RT_ATTEST_MEM_SIZE,
 	       (unsigned long)g_attest_rounds, (unsigned long)g_attest_rounds_at_stop,
@@ -608,6 +690,7 @@ static void phase2_try_dump_csv(void)
 	       RT_PROFILE_NAME, RT_RUN_NAME);
 }
 
+#if !SMARM_MT_WHEEL_ONLY
 static void sonar_thread(void *a, void *b, void *c)
 {
 	ARG_UNUSED(a); ARG_UNUSED(b); ARG_UNUSED(c);
@@ -681,6 +764,7 @@ static void sonar_thread(void *a, void *b, void *c)
 	atomic_or(&g_done_mask, 1);
 	phase2_try_dump_csv();
 }
+#endif /* !SMARM_MT_WHEEL_ONLY */
 
 static void wheel_thread(void *a, void *b, void *c)
 {
@@ -776,6 +860,7 @@ static void wheel_thread(void *a, void *b, void *c)
 	phase2_try_dump_csv();
 }
 
+#if !SMARM_MT_NO_ATTEST
 static void attest_thread(void *a, void *b, void *c)
 {
 	ARG_UNUSED(a); ARG_UNUSED(b); ARG_UNUSED(c);
@@ -783,7 +868,7 @@ static void attest_thread(void *a, void *b, void *c)
 	SECURE_AttestRequest_t req;
 
 	mt_printf("AttestTask: shuffle_mode=%s B=%u IRQ_HMAC=%u (USE_SAU=0 USE_SNAP=0). "
-	       "Quiet until dump.\n", ATTEST_SHUFFLE_MODE_NAME,
+	       "Quiet until dump.\n", MT_SHUFFLE_NAME,
 	       (unsigned)ATTEST_BLOCK_SIZE, (unsigned)ATTEST_IRQ_HMAC_MASK);
 	smarm_attest_init_k_req();
 	(void)smarm_attest_open();
@@ -822,19 +907,56 @@ static void attest_thread(void *a, void *b, void *c)
 		k_sleep(K_FOREVER);
 	}
 }
+#endif /* !SMARM_MT_NO_ATTEST */
 
+#if !SMARM_MT_WHEEL_ONLY
 K_THREAD_STACK_DEFINE(mt_sonar_stack, 4096);
+#endif
 K_THREAD_STACK_DEFINE(mt_wheel_stack, 4096);
+#if !SMARM_MT_NO_ATTEST
 K_THREAD_STACK_DEFINE(mt_attest_stack, 8192);
-static struct k_thread mt_sonar_thread, mt_wheel_thread, mt_attest_thread;
+#endif
+#if !SMARM_MT_WHEEL_ONLY
+static struct k_thread mt_sonar_thread;
+#endif
+static struct k_thread mt_wheel_thread;
+#if !SMARM_MT_NO_ATTEST
+static struct k_thread mt_attest_thread;
+#endif
 
 void smarm_mt1000_start(void)
 {
 	dmr_boot_account();
+#if SMARM_MT_WHEEL_ONLY && SMARM_MT_NO_ATTEST
+	mt_printf("\n[NS boot] PHASE3 no-att Wheel-only profile=%s run=%s.\n"
+	       "TIM2 warm 2s + obs %lus; Wheel %ums; Sonar disabled; Attest disabled.\n"
+	       "Starting (Wheel)...\n",
+	       RT_PROFILE_NAME, RT_RUN_NAME,
+	       (unsigned long)(RT_OBS_DURATION_US / 1000000U), RT_PERIOD_MS);
+#elif SMARM_MT_WHEEL_ONLY
+	mt_printf("\n[NS boot] PHASE3 Original SMARM + Wheel-only profile=%s run=%s.\n"
+	       "TIM2 warm 2s + obs %lus; Wheel %ums; Sonar disabled; Attest Low.\n"
+	       "Starting (Wheel + Attest)...\n",
+	       RT_PROFILE_NAME, RT_RUN_NAME,
+	       (unsigned long)(RT_OBS_DURATION_US / 1000000U), RT_PERIOD_MS);
+#elif SMARM_MT_NO_ATTEST
+	mt_printf("\n[NS boot] PHASE3 no-att sensors profile=%s run=%s.\n"
+	       "TIM2 warm 2s + obs %lus; Sonar/Wheel %ums; Attest disabled. Quiet then OBS+CSV.\n"
+	       "Starting (Sonar + Wheel)...\n",
+	       RT_PROFILE_NAME, RT_RUN_NAME,
+	       (unsigned long)(RT_OBS_DURATION_US / 1000000U), RT_PERIOD_MS);
+#elif SMARM_MT_HZ == 1000
 	mt_printf("\n[NS boot] PHASE3 Original SMARM + sensors profile=%s run=%s.\n"
 	       "TIM2 fixed 60s wall obs; Sonar/Wheel %ums; Attest Low. Quiet then OBS+CSV.\n"
 	       "Starting FreeRTOS (Sonar + Wheel + Attest)...\n",
 	       RT_PROFILE_NAME, RT_RUN_NAME, RT_PERIOD_MS);
+#else
+	mt_printf("\n[NS boot] PHASE3 Original SMARM + sensors profile=%s run=%s.\n"
+	       "TIM2 warm 2s + obs %lus; Sonar/Wheel %ums; Attest Low. Quiet then OBS+CSV.\n"
+	       "Starting FreeRTOS (Sonar + Wheel + Attest)...\n",
+	       RT_PROFILE_NAME, RT_RUN_NAME,
+	       (unsigned long)(RT_OBS_DURATION_US / 1000000U), RT_PERIOD_MS);
+#endif
 
 	if (!device_is_ready(tim2) || counter_start(tim2) < 0 ||
 	    counter_get_frequency(tim2) != 1000000U) {
@@ -849,14 +971,27 @@ void smarm_mt1000_start(void)
 		}
 	}
 
+#if SMARM_MT_NO_ATTEST
+	g_attest_idle = 1U;
+	mt_printf("AttestTask: disabled shuffle_mode=no-att B=%u. Quiet until dump.\n",
+	       (unsigned)ATTEST_BLOCK_SIZE);
+#endif
 	k_thread_create(&mt_wheel_thread, mt_wheel_stack, K_THREAD_STACK_SIZEOF(mt_wheel_stack),
 			wheel_thread, NULL, NULL, NULL, K_PRIO_PREEMPT(4), 0, K_NO_WAIT);
+#if !SMARM_MT_WHEEL_ONLY
 	k_thread_create(&mt_sonar_thread, mt_sonar_stack, K_THREAD_STACK_SIZEOF(mt_sonar_stack),
 			sonar_thread, NULL, NULL, NULL, K_PRIO_PREEMPT(5), 0, K_NO_WAIT);
+#endif
+#if !SMARM_MT_NO_ATTEST
 	k_thread_create(&mt_attest_thread, mt_attest_stack,
 			K_THREAD_STACK_SIZEOF(mt_attest_stack), attest_thread,
 			NULL, NULL, NULL, K_PRIO_PREEMPT(7), 0, K_NO_WAIT);
+#endif
 	k_thread_name_set(&mt_wheel_thread, "WheelTask");
+#if !SMARM_MT_WHEEL_ONLY
 	k_thread_name_set(&mt_sonar_thread, "SonarTask");
+#endif
+#if !SMARM_MT_NO_ATTEST
 	k_thread_name_set(&mt_attest_thread, "AttestTask");
+#endif
 }
