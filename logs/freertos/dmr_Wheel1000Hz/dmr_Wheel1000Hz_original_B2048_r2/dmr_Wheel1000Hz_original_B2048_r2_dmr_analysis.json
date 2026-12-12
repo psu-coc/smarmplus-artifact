@@ -1,0 +1,43 @@
+{
+  "tag": "dmr_Wheel1000Hz_original_B2048_r2",
+  "capture_valid": true,
+  "reasons": [],
+  "anchor": {
+    "method": "systick_edge",
+    "tick0": 2012,
+    "tick0_tim2": 2023576,
+    "sample_us": 2023582,
+    "elapsed_us": 6,
+    "systick_load": 109999,
+    "systick_val": 109315,
+    "val_span_cyc": 18,
+    "T0": 2022666,
+    "Tend": 5022666,
+    "tick_end": 3970,
+    "tick_end_tim2": 5429576,
+    "delta_tick": 1958,
+    "delta_tim2": 3406000,
+    "continuity_err_us": 1448000,
+    "boot": 233,
+    "wheel_tick_entry": 2012,
+    "wheel_ovf": 0
+  },
+  "wheel": {
+    "period_us": 1000,
+    "eligible": 2999,
+    "ontime": 4,
+    "late": 1636,
+    "incomplete": 1,
+    "unexec": 1358,
+    "censored": 0,
+    "miss": 2995,
+    "dmr": 0.9986662220740247,
+    "dup": 0,
+    "r_mis": 0,
+    "w_step_bad": 0,
+    "min_slack_us": 986,
+    "median_late_us": 675734,
+    "n_rows": 1641,
+    "timing_sha256": "7cabc572337bc587b4b9fd0cf9da061ebb328bd6b4537dee9dfed885546a762d"
+  }
+}

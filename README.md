@@ -38,6 +38,10 @@ smarmplus-artifact/
 │   │   ├── energy_fnb58/
 │   │   ├── dmr_1000Hz1000Hz/     # Dual-1000 Hz formal_dmr UART captures
 │   │   ├── dmr_gap_fill/         # Wheel-10 Hz + Dual-100 Hz AuthReq DMR gap-fill
+│   │   ├── dmr_Wheel100Hz/       # Table 1 FreeRTOS Wheel 100 Hz formal DMR
+│   │   ├── dmr_Wheel1000Hz/      # Table 1 FreeRTOS Wheel 1000 Hz formal DMR
+│   │   ├── dmr_10Hz10Hz/         # Tables 6–7 FreeRTOS Dual-10 Hz formal DMR
+│   │   ├── dmr_formal_final/     # FINAL_DMR_* summaries + reproduce helper
 │   │   ├── dmr_baseline/         # no-attest Dual-1000 Hz formal_dmr.csv
 │   │   ├── footprint/            # .map / .su / CSV (no .elf)
 │   │   └── analysis/             # offline jitter/RT summary CSV
@@ -216,7 +220,7 @@ are in [Zephyr/TF-M datasets](#zephyrtf-m-datasets-revised-manuscript) below.
 | Paper item | Manuscript label | Firmware / mode | Log / input | Script / notes |
 |---|---|---|---|---|
 | **Table 2** RT methodology | `tab:rt-methodology` | — | — | Descriptive (FAR / DMR / jitter workloads) |
-| **Table 3** Speed Sensor DMR | `tab:smarm-dmr` | FreeRTOS SMARM AuthReq, Speed Sensor 100/1000 Hz | Single-task DMR campaign results summarized in paper; Dual AuthReq captures under `logs/freertos/dmr_*`; Wheel-10 / Dual-100 gap-fill under `logs/freertos/dmr_gap_fill/` | Formal DMR from embedded `formal_dmr.csv` in UART |
+| **Table 3** (earlier draft numbering) / revised **Table 1** Speed Sensor DMR | `tab:smarm-dmr` | FreeRTOS NS256 formal DMR, Speed Sensor 100/1000 Hz | `logs/freertos/dmr_Wheel100Hz/`, `logs/freertos/dmr_Wheel1000Hz/`; Dual-10 under `logs/freertos/dmr_10Hz10Hz/`; Wheel-10 / Dual-100 AuthReq gap-fill under `logs/freertos/dmr_gap_fill/` | Count `status=ontime` in `*_formal_dmr.csv`; see `dmr_formal_final/ARTIFACT_MANIFEST.md` |
 | **Table 4** (earlier draft: inter-start jitter) | `tab:smarm-jitter` | Removed from the revised manuscript | Historical FreeRTOS Dual-1000 captures remain under `logs/freertos/`; new jitter outputs stay in local `jitter_local_archive/` and are gitignored | `scripts/analysis/authreq_offline_jitter_rt.py` (offline only; not a paper table) |
 | **Table 5** Secure footprint | `tab:footprint` | FreeRTOS AuthReq Secure ELF/MAP, GCC 13.3.1 `-Os` | `logs/freertos/footprint/` (`.map`, `.su`, CSV; no `.elf`) | `harnesses/freertos/authreq_footprint_analyze.py` / `scripts/analysis/authreq_footprint_analyze.py` |
 | **Table 6** end-to-end runtime | `tab:runtime_overhead` | FreeRTOS AuthReq all modes × \(B\) @ 1000 Hz | `logs/freertos/far/summary/authreq_256k_sweep_summary.csv` (+ raw under `logs/freertos/far/raw/`) | `harnesses/freertos/authreq_analyze_sweep.ps1` |
@@ -240,6 +244,22 @@ cells (no hardware re-run required to inspect these finalized UART trees):
 
 Each cell directory mirrors the Dual-1000 layout (`*_uart_capture.txt`,
 `*_uart_capture_timestamped.txt`, `*_run_meta.txt`, Secure/NonSecure build logs).
+
+### FreeRTOS formal DMR for Tables 1, 6, and 7
+
+NS256 formal DMR raw trees that back the FreeRTOS numbers in revised Tables 1 / 6 / 7
+(Fixed Formal: \((N_{\mathrm{jobs}}-N_{\mathrm{ontime}})/N_{\mathrm{jobs}}\)):
+
+| Manuscript | Workload | Path |
+|---|---|---|
+| **Table 1** | Single-task Speed Sensor 100 Hz (`Wheel100Hz`, wall 30 s, \(N=2999\)): `no-att` + `original`, \(B\in\{64..4096\}\) | `logs/freertos/dmr_Wheel100Hz/` |
+| **Table 1** | Single-task Speed Sensor 1000 Hz (`Wheel1000Hz`, wall 3 s, \(N=2999\)): `no-att` + `original`, \(B\in\{64..4096\}\) | `logs/freertos/dmr_Wheel1000Hz/` |
+| **Tables 6–7** | Concurrent Dual 10 Hz (`dmr_10Hz10Hz*`, wall 30 s, \(N=300\)/task): `no-att`+`original` all \(B\); `prng`/`fpe` at \(B\in\{1024,2048,4096\}\) | `logs/freertos/dmr_10Hz10Hz/` |
+| Summaries | `FINAL_DMR_RESULTS.csv`, `FINAL_DMR_TABLES.md`, CSV schema / Fixed Formal notes | `logs/freertos/dmr_formal_final/` (`ARTIFACT_MANIFEST.md`) |
+
+Per-cell files: `*_formal_dmr.csv`, `*_uart_capture.txt`, `run_meta.txt`, `provenance.txt`,
+`*_obs_per_second.csv`, `*_dmr_analysis.json` (no jitter). Runs `r1`–`r3` are retained;
+publication tables use run 1 when timing hashes match across runs.
 
 ## Zephyr/TF-M datasets (revised manuscript)
 

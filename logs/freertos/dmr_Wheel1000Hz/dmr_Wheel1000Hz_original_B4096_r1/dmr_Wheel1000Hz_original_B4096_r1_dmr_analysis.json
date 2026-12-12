@@ -1,0 +1,43 @@
+{
+  "tag": "dmr_Wheel1000Hz_original_B4096_r1",
+  "capture_valid": true,
+  "reasons": [],
+  "anchor": {
+    "method": "systick_edge",
+    "tick0": 2012,
+    "tick0_tim2": 2023576,
+    "sample_us": 2023582,
+    "elapsed_us": 6,
+    "systick_load": 109999,
+    "systick_val": 109315,
+    "val_span_cyc": 18,
+    "T0": 2022666,
+    "Tend": 5022666,
+    "tick_end": 3112,
+    "tick_end_tim2": 5394577,
+    "delta_tick": 1100,
+    "delta_tim2": 3371001,
+    "continuity_err_us": 2271001,
+    "boot": 5,
+    "wheel_tick_entry": 2012,
+    "wheel_ovf": 0
+  },
+  "wheel": {
+    "period_us": 1000,
+    "eligible": 2999,
+    "ontime": 3,
+    "late": 840,
+    "incomplete": 1,
+    "unexec": 2155,
+    "censored": 0,
+    "miss": 2996,
+    "dmr": 0.9989996665555185,
+    "dup": 0,
+    "r_mis": 0,
+    "w_step_bad": 0,
+    "min_slack_us": 986,
+    "median_late_us": 1076457,
+    "n_rows": 844,
+    "timing_sha256": "5e816710f746f7344573e92cba8302eb9d298ca89cad9a02506cfc29e6e5c7c6"
+  }
+}

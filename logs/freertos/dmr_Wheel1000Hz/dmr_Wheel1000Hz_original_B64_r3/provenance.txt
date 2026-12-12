@@ -1,0 +1,8 @@
+host_open_unix=1793094930.545
+host_reset_unix=1793094930.768
+host_done_unix=1793094965.506
+boot=195
+uart_sha256=2ec6e942ff1a00c4546d46a913b0416ace39be1ce13dc832fb4a15f8ab607143
+csv_sha256=c16817a20976d6bfea2eb3002c64bd922ea5e5d170f9bb3e4073bbb98b275963
+uart_bytes=328403
+source=live_COM3_after_hardRst

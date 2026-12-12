@@ -1,0 +1,43 @@
+{
+  "tag": "dmr_Wheel100Hz_original_B512_r2",
+  "capture_valid": true,
+  "reasons": [],
+  "anchor": {
+    "method": "systick_edge",
+    "tick0": 2012,
+    "tick0_tim2": 2023576,
+    "sample_us": 2023582,
+    "elapsed_us": 6,
+    "systick_load": 109999,
+    "systick_val": 109312,
+    "val_span_cyc": 18,
+    "T0": 2022841,
+    "Tend": 32022841,
+    "tick_end": 32371,
+    "tick_end_tim2": 32382577,
+    "delta_tick": 30359,
+    "delta_tim2": 30359001,
+    "continuity_err_us": 1,
+    "boot": 41,
+    "wheel_tick_entry": 2012,
+    "wheel_ovf": 0
+  },
+  "wheel": {
+    "period_us": 10000,
+    "eligible": 2999,
+    "ontime": 2999,
+    "late": 0,
+    "incomplete": 0,
+    "unexec": 0,
+    "censored": 2,
+    "miss": 0,
+    "dmr": 0.0,
+    "dup": 0,
+    "r_mis": 0,
+    "w_step_bad": 0,
+    "min_slack_us": 9516,
+    "median_late_us": null,
+    "n_rows": 3001,
+    "timing_sha256": "4c90e52d1dcb28780826e6022ed113eaf18b95f412794bb536cfe65ab3e7505b"
+  }
+}

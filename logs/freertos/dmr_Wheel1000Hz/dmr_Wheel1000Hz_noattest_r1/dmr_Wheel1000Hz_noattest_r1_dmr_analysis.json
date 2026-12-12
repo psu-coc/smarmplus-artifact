@@ -1,0 +1,43 @@
+{
+  "tag": "dmr_Wheel1000Hz_noattest_r1",
+  "capture_valid": true,
+  "reasons": [],
+  "anchor": {
+    "method": "systick_edge",
+    "tick0": 2012,
+    "tick0_tim2": 2022347,
+    "sample_us": 2022352,
+    "elapsed_us": 5,
+    "systick_load": 109999,
+    "systick_val": 109426,
+    "val_span_cyc": 18,
+    "T0": 2021438,
+    "Tend": 5021438,
+    "tick_end": 5199,
+    "tick_end_tim2": 5209347,
+    "delta_tick": 3187,
+    "delta_tim2": 3187000,
+    "continuity_err_us": 0,
+    "boot": 2,
+    "wheel_tick_entry": 2012,
+    "wheel_ovf": 0
+  },
+  "wheel": {
+    "period_us": 1000,
+    "eligible": 2999,
+    "ontime": 2999,
+    "late": 0,
+    "incomplete": 0,
+    "unexec": 0,
+    "censored": 2,
+    "miss": 0,
+    "dmr": 0.0,
+    "dup": 0,
+    "r_mis": 0,
+    "w_step_bad": 0,
+    "min_slack_us": 988,
+    "median_late_us": null,
+    "n_rows": 3001,
+    "timing_sha256": "d5be933aa768a629ac949881aa9ac66e23702c2fb5bcff50068d6346e3bfca7b"
+  }
+}
