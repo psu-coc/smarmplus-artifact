@@ -1,5 +1,7 @@
 # Zephyr/TF-M AuthReq concurrent Sonar + Speed DMR
 
+> **Note:** the DMR values below are raw observed-row ratios (missed/eligible). The paper reports the fixed formal DMR over all expected releases in the window (unexecuted releases count as misses); reproduce it with `python3 scripts/reproduce_paper_dmr.py` from the repository root.
+
 Speed sensor is the `wheel` task in `formal_dmr.csv`. DMR is missed/eligible. Missed = late + incomplete_miss + instr_lost. Censored is not a miss. 1000 Hz rows are the existing Dual-1000 logs (not re-run). No `.tex` edits.
 
 All 20 new captures have one boot, `duration_us` equal to the programmed wall (30 s or 10 s), `Tend-T0` equal to that wall, zero UART replacement characters, and a `formal_dmr.csv` whose row counts match `sonar_n` and `wheel_n`. `no-att` is a B=1024 image with the attest task not started (`attest_rounds=0`). Large `continuity_err_us` at B=2048 and B=4096 is the same IRQ-off tick loss already present in the published 1000 Hz logs; it is not a truncated capture.

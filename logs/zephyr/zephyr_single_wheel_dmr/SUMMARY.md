@@ -1,5 +1,7 @@
 # Zephyr/TF-M AuthReq single-task Speed Sensor (Wheel) DMR
 
+> **Note:** the DMR values below are raw observed-row ratios (missed/eligible). The paper reports the fixed formal DMR over all expected releases in the window (unexecuted releases count as misses); reproduce it with `python3 scripts/reproduce_paper_dmr.py` from the repository root.
+
 Harness: `SMARM_MT1000_ENABLE=1` + `SMARM_MT_WHEEL_ONLY=1` (SonarTask not started). `formal_dmr.csv` schema unchanged; `sonar_n=0`. DMR = missed/eligible with missed = late + incomplete_miss + instr_lost. Censored is not a miss. No `.tex` edits. Concurrent Dual logs were not modified.
 
 ## 10 Hz, wall 30 s (Wheel10)

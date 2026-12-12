@@ -278,6 +278,19 @@ No hardware re-run is required to read these trees.
 
 DMR is missed/eligible. Missed = late + incomplete_miss + instr_lost. Censored is not a miss. Wheel-only captures keep the `formal_dmr.csv` schema with `sonar_n=0`.
 
+**Paper DMR vs. the per-capture summaries.** The `SUMMARY.md` tables report the raw
+observed-row ratio missed/eligible, whose denominator only counts releases that appear in
+the capture. The paper's Tables 1, 6, and 7 instead report the *fixed formal* DMR:
+\(N_{\text{jobs}}\) is the number of periodic releases whose deadline (\(D=P\)) falls in the
+observation window, and every release that is not `ontime` (late, incomplete, or never
+executed because interrupt masking starved SysTick) counts as a miss. Both come from the
+same `formal_dmr.csv` rows; regenerate the paper values with
+
+```bash
+python3 scripts/reproduce_paper_dmr.py            # prints Tables 1, 6, 7
+python3 scripts/reproduce_paper_dmr.py --csv dmr.csv   # every cell, both ratios
+```
+
 ### Table 1 — `logs/zephyr/zephyr_single_wheel_dmr/SUMMARY.md`
 
 12 cells (`no-att` and SMARM `original` × three rates × \(B \in \{1024,2048,4096\}\)). Build with `-DSMARM_MT1000_ENABLE=1 -DSMARM_MT_WHEEL_ONLY=1`.

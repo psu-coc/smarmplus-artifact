@@ -1,5 +1,7 @@
 # AuthReq FreeRTOS formal DMR gap-fill — review summary
 
+> **Note:** the DMR values below are raw observed-row ratios (missed/eligible). The paper reports the fixed formal DMR over all expected releases in the window (unexecuted releases count as misses); reproduce it with `python3 scripts/reproduce_paper_dmr.py` from the repository root.
+
 **Platform:** NUCLEO-L552ZE-Q, ST-Link VCP **COM3**, AuthReq NS256 (`ATTEST_NS_256K_REGION=1`, `RT_DMR_FORMAL=1`).
 **Output root:** `thesis/03_rt_experiment/authreq_256k_sweep/dmr_gap_fill/`
 **Captures:** 22/22 OK (no UART faults; formal_dmr.csv present; sources restored).
