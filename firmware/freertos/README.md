@@ -52,4 +52,11 @@ firmware/freertos/
 Host capture / sweep scripts live in
 [`../../harnesses/freertos/`](../../harnesses/freertos/).
 Finalized AuthReq logs live in
-[`../../logs/freertos/`](../../logs/freertos/).
+[`../../logs/freertos/`](../../logs/freertos/)
+(including `dmr_gap_fill/` for Wheel-10 Hz and Dual-100 Hz AuthReq DMR).
+
+## Secure `UpdateCounter` order
+
+After a successful `AuthReq`, `Secure/Src/secure_nsc.c` calls
+`UpdateCounter(ctr, chal)` immediately—before permutation/PRNG/FFX setup and
+block hashing—matching Algorithms 1–3. Failed `AuthReq` does not advance `ctr`.

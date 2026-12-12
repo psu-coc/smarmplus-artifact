@@ -37,6 +37,7 @@ smarmplus-artifact/
 │   │   ├── far_continuous/       # FreeRTOS FAR rounds used for Fig. 8
 │   │   ├── energy_fnb58/
 │   │   ├── dmr_1000Hz1000Hz/     # Dual-1000 Hz formal_dmr UART captures
+│   │   ├── dmr_gap_fill/         # Wheel-10 Hz + Dual-100 Hz AuthReq DMR gap-fill
 │   │   ├── dmr_baseline/         # no-attest Dual-1000 Hz formal_dmr.csv
 │   │   ├── footprint/            # .map / .su / CSV (no .elf)
 │   │   └── analysis/             # offline jitter/RT summary CSV
@@ -49,6 +50,9 @@ smarmplus-artifact/
     ├── figures/                  # gen_far_*, gen_fig_runtime_*, gen_fig_storage*
     └── analysis/                 # authreq_offline_jitter_rt.py, summarizers
 ```
+
+**Local-only (not in this repo):** host-side `jitter_local_archive/` captures remain
+outside the artifact and must not be copied under `logs/`.
 
 ## Hardware and toolchain
 
@@ -66,6 +70,13 @@ smarmplus-artifact/
 shared master key. This is **not** a production secret; Secure and Non-Secure sides must match.
 
 Shuffle modes (`ATTEST_SHUFFLE_MODE`): `0` = SMARM (original), `1` = SMARM+PRNG, `2` = SMARM+FPE.
+
+### FreeRTOS Secure `UpdateCounter` placement
+
+In `firmware/freertos/Secure/Src/secure_nsc.c`, after `AuthReq` succeeds the Secure
+world advances the monotonic counter via `UpdateCounter(ctr, chal)` **before**
+seed/permutation/PRNG/FFX initialization and block hashing, matching Algorithms 1–3
+in the revised manuscript. A failed `AuthReq` leaves the counter unchanged.
 
 ## Build and flash
 
@@ -151,8 +162,8 @@ are omitted here).
 | Paper item | Manuscript label | Firmware / mode | Log / input | Script / notes |
 |---|---|---|---|---|
 | **Table 2** RT methodology | `tab:rt-methodology` | — | — | Descriptive (FAR / DMR / jitter workloads) |
-| **Table 3** Speed Sensor DMR | `tab:smarm-dmr` | FreeRTOS SMARM AuthReq, Speed Sensor 100/1000 Hz | Single-task DMR campaign results summarized in paper; Dual AuthReq captures under `logs/freertos/dmr_*` | Formal DMR from embedded `formal_dmr.csv` in UART |
-| **Table 4** inter-start jitter | `tab:smarm-jitter` | FreeRTOS Dual-1000 Hz AuthReq (`original`/`prng`/`fpe`) | `logs/freertos/dmr_1000Hz1000Hz/**/uart_capture.txt`; baseline `logs/freertos/dmr_baseline/*.csv` | `scripts/analysis/authreq_offline_jitter_rt.py` |
+| **Table 3** Speed Sensor DMR | `tab:smarm-dmr` | FreeRTOS SMARM AuthReq, Speed Sensor 100/1000 Hz | Single-task DMR campaign results summarized in paper; Dual AuthReq captures under `logs/freertos/dmr_*`; Wheel-10 / Dual-100 gap-fill under `logs/freertos/dmr_gap_fill/` | Formal DMR from embedded `formal_dmr.csv` in UART |
+| **Table 4** inter-start jitter | `tab:smarm-jitter` | FreeRTOS Dual-1000 Hz AuthReq (`original`/`prng`/`fpe`) | `logs/freertos/dmr_1000Hz1000Hz/**/uart_capture.txt`; baseline `logs/freertos/dmr_baseline/*.csv` (host `jitter_local_archive/` is local-only, not shipped) | `scripts/analysis/authreq_offline_jitter_rt.py` |
 | **Table 5** Secure footprint | `tab:footprint` | FreeRTOS AuthReq Secure ELF/MAP, GCC 13.3.1 `-Os` | `logs/freertos/footprint/` (`.map`, `.su`, CSV; no `.elf`) | `harnesses/freertos/authreq_footprint_analyze.py` / `scripts/analysis/authreq_footprint_analyze.py` |
 | **Table 6** end-to-end runtime | `tab:runtime_overhead` | FreeRTOS AuthReq all modes × \(B\) @ 1000 Hz | `logs/freertos/far/summary/authreq_256k_sweep_summary.csv` (+ raw under `logs/freertos/far/raw/`) | `harnesses/freertos/authreq_analyze_sweep.ps1` |
 | **Table 8** energy @ \(B=1024\) | `tab:energy` | FreeRTOS AuthReq, FNB58 + 1000 Hz task | `logs/freertos/energy_fnb58/` | `harnesses/freertos/authreq_energy_summarize.py` |
@@ -161,6 +172,20 @@ are omitted here).
 Appendix Dual-1000 Hz DMR (FreeRTOS + Zephyr):  
 `logs/freertos/dmr_1000Hz1000Hz/` and `logs/zephyr/dmr_1000Hz1000Hz/`  
 (`tab:app-multitask-1000`).
+
+### FreeRTOS DMR gap-fill logs
+
+AuthReq Fixed Formal DMR captures that close manuscript Wheel-10 Hz and Dual-100 Hz
+cells (no hardware re-run required to inspect these finalized UART trees):
+
+| Workload | Path |
+|---|---|
+| Single-task Wheel @ 10 Hz, wall 30 s | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall30/` |
+| Concurrent Dual @ 100 Hz / 100 Hz, wall 10 s | `logs/freertos/dmr_gap_fill/dual_100Hz100Hz_wall10/` |
+| Campaign summaries | `logs/freertos/dmr_gap_fill/DMR_GAP_FILL_SUMMARY.md`, `dmr_gap_fill_summary.csv`, `campaign_run_status_all.csv` |
+
+Each cell directory mirrors the Dual-1000 layout (`*_uart_capture.txt`,
+`*_uart_capture_timestamped.txt`, `*_run_meta.txt`, Secure/NonSecure build logs).
 
 ## License / citation
 

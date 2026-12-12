@@ -732,6 +732,12 @@ int32_t SECURE_ShuffledHMAC_secure(uint8_t *out_digest,
         attest_leave();
         return ATTEST_ERR_AUTH;
     }
+    /*
+     * UpdateCounter(ctr, chal): advance the monotonic counter immediately after
+     * AuthReq succeeds and before seed/permutation/PRNG/FFX init or block hashing
+     * (Algorithms 1--3). Failed AuthReq leaves ctr unchanged (above).
+     */
+    attest_update_counter(&s_attest_ctr, req_s.chal);
 
 #if ATTEST_REENTRANCY_TEST
     /* One nested call while the outer lock is held; must reject and not clear it. */
@@ -978,7 +984,6 @@ int32_t SECURE_ShuffledHMAC_secure(uint8_t *out_digest,
     hmac_sha256_finalize(&hmac, NULL, 0);
     memcpy(out_digest, hmac.digest, SHA256_DIGEST_SIZE);
     memset(&hmac, 0, sizeof(hmac));
-    attest_update_counter(&s_attest_ctr, req_s.chal);
 #if USE_SAU_APPROACH
     sau_cover_data_window_ns();
     attest_phase_set(ATTEST_PHASE_DONE);

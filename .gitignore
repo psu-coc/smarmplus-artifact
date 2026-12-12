@@ -19,6 +19,10 @@ __pycache__/
 *.pyc
 scripts/**/out/
 
+# Host-only jitter archives must stay out of the public artifact.
+jitter_local_archive/
+**/jitter_local_archive/
+
 # Keep finalized UART / meter capture blobs under logs/ (serial captures, not firmware images).
 !logs/
 !logs/**/
