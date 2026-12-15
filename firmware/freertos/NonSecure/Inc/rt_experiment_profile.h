@@ -18,6 +18,7 @@
 #define RT_PROFILE_WHEEL_1000HZ_WALL3   3  /* Wheel-only 1 ms; 3 s obs — NOT wall30 */
 #define RT_PROFILE_100HZ_100HZ          4  /* Dual Sonar+Wheel 100 Hz; 10 s obs (Step 5B) */
 #define RT_PROFILE_1000HZ_1000HZ        5  /* Dual Sonar+Wheel 1000 Hz; 1.5 s obs (Step 5B) */
+#define RT_PROFILE_WHEEL_10HZ           6  /* Wheel-only 100 ms; 300 s obs (wall300) */
 
 #ifndef RT_SENSOR_PROFILE
 #define RT_SENSOR_PROFILE  RT_PROFILE_1000HZ_1000HZ
@@ -36,7 +37,8 @@
     (RT_SENSOR_PROFILE != RT_PROFILE_WHEEL_100HZ) && \
     (RT_SENSOR_PROFILE != RT_PROFILE_WHEEL_1000HZ_WALL3) && \
     (RT_SENSOR_PROFILE != RT_PROFILE_100HZ_100HZ) && \
-    (RT_SENSOR_PROFILE != RT_PROFILE_1000HZ_1000HZ)
+    (RT_SENSOR_PROFILE != RT_PROFILE_1000HZ_1000HZ) && \
+    (RT_SENSOR_PROFILE != RT_PROFILE_WHEEL_10HZ)
 #error RT_SENSOR_PROFILE invalid
 #endif
 
@@ -51,7 +53,36 @@
 /* Wheel: existing 1 ms post-window compute check. Formal D NOT advisor-approved. */
 #define RT_WHEEL_D_COMPUTE_US  1000U
 
-#if RT_SENSOR_PROFILE == RT_PROFILE_WHEEL_100HZ
+#if RT_SENSOR_PROFILE == RT_PROFILE_WHEEL_10HZ
+/* Single-task Speed Sensor @ 10 Hz, wall300. Sonar off.
+ * 3000 nominal jobs + margin; 16 B formal ledger (~50 KiB) fits 96 KiB NS RAM.
+ * Per-second bins override the default 30 without affecting other profiles. */
+#undef RT_OBS_BINS
+#define RT_OBS_BINS                300U
+#define RT_HR_WHEEL_ONLY           1
+#define RT_PROFILE_NAME            "Wheel10Hz"
+#define RT_SONAR_PERIOD_MS         100U /* unused when Sonar off */
+#define RT_WHEEL_PERIOD_MS         100U
+#define RT_SONAR_DEADLINE_MS       RT_SONAR_PERIOD_MS
+#define RT_WHEEL_COMPUTE_DEADLINE_US  RT_WHEEL_D_COMPUTE_US
+#define RT_OBS_DURATION_US         (300U * 1000000U)
+#define RT_OBS_PERIOD_US           100000U
+#define RT_OBS_NOMINAL_JOBS        3000U
+#define RT_OBS_REC_CAP             3100U
+#define RT_WALL_TARGET_US          RT_OBS_DURATION_US
+#define RT_SONAR_D_US              RT_OBS_PERIOD_US
+#define RT_WHEEL_D_US              (RT_OBS_PERIOD_US + RT_WHEEL_D_COMPUTE_US)
+#if RT_RUN_LEN == RT_RUN_SMOKE
+#define RT_SONAR_JOBS              1U
+#define RT_WHEEL_JOBS              50U
+#define RT_RUN_NAME                "smoke50"
+#else
+#define RT_SONAR_JOBS              1U /* dummy slot; Sonar task not created */
+#define RT_WHEEL_JOBS              RT_OBS_REC_CAP
+#define RT_RUN_NAME                "wall300"
+#endif
+
+#elif RT_SENSOR_PROFILE == RT_PROFILE_WHEEL_100HZ
 /* HR: Wheel-primary 100 Hz wall30. Sonar not created (echo cannot sustain 100 Hz).
  * Compact 16 B Wheel records; 3100 cap covers 3000 nominal + margin.
  * Distinct from validated 10Hz10Hz dual-task — new log tag family phase4r_w100_*. */

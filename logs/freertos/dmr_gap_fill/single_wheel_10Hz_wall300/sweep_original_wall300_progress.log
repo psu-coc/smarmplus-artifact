@@ -1,0 +1,24 @@
+[22:32:17] COM=COM3 starting 7x original wall300
+[22:32:17] ===== BUILD/FLASH/CAPTURE authreq_dmr_Wheel10Hz_original_B64_wall300 =====
+[22:32:40] Capturing UART up to 420s for authreq_dmr_Wheel10Hz_original_B64_wall300 ...
+[22:38:15] authreq_dmr_Wheel10Hz_original_B64_wall300 done=True fault=False ok=True elapsed=334.2s bytes=374130
+[22:38:15] ===== BUILD/FLASH/CAPTURE authreq_dmr_Wheel10Hz_original_B128_wall300 =====
+[22:38:38] Capturing UART up to 420s for authreq_dmr_Wheel10Hz_original_B128_wall300 ...
+[22:44:13] authreq_dmr_Wheel10Hz_original_B128_wall300 done=True fault=False ok=True elapsed=334.2s bytes=374138
+[22:44:13] ===== BUILD/FLASH/CAPTURE authreq_dmr_Wheel10Hz_original_B256_wall300 =====
+[22:44:36] Capturing UART up to 420s for authreq_dmr_Wheel10Hz_original_B256_wall300 ...
+[22:50:11] authreq_dmr_Wheel10Hz_original_B256_wall300 done=True fault=False ok=True elapsed=334.4s bytes=374138
+[22:50:11] ===== BUILD/FLASH/CAPTURE authreq_dmr_Wheel10Hz_original_B512_wall300 =====
+[22:50:34] Capturing UART up to 420s for authreq_dmr_Wheel10Hz_original_B512_wall300 ...
+[22:56:09] authreq_dmr_Wheel10Hz_original_B512_wall300 done=True fault=False ok=True elapsed=334.2s bytes=374139
+[22:56:09] ===== BUILD/FLASH/CAPTURE authreq_dmr_Wheel10Hz_original_B1024_wall300 =====
+[22:56:32] Capturing UART up to 420s for authreq_dmr_Wheel10Hz_original_B1024_wall300 ...
+[23:02:07] authreq_dmr_Wheel10Hz_original_B1024_wall300 done=True fault=False ok=True elapsed=334.3s bytes=374143
+[23:02:07] ===== BUILD/FLASH/CAPTURE authreq_dmr_Wheel10Hz_original_B2048_wall300 =====
+[23:02:31] Capturing UART up to 420s for authreq_dmr_Wheel10Hz_original_B2048_wall300 ...
+[23:07:50] authreq_dmr_Wheel10Hz_original_B2048_wall300 done=True fault=False ok=True elapsed=319s bytes=199764
+[23:07:50] ===== BUILD/FLASH/CAPTURE authreq_dmr_Wheel10Hz_original_B4096_wall300 =====
+[23:08:13] Capturing UART up to 420s for authreq_dmr_Wheel10Hz_original_B4096_wall300 ...
+[23:13:24] authreq_dmr_Wheel10Hz_original_B4096_wall300 done=True fault=False ok=True elapsed=310.6s bytes=103135
+[23:13:24] Sources restored (kept RT_PROFILE_WHEEL_10HZ; SENSOR/DMR defaults).
+[23:13:24] Finished cells=7 failed=0

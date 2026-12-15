@@ -238,9 +238,14 @@ cells (no hardware re-run required to inspect these finalized UART trees):
 
 | Workload | Path |
 |---|---|
-| Single-task Wheel @ 10 Hz, wall 30 s | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall30/` |
+| Single-task Wheel @ 10 Hz, wall 30 s (legacy gap-fill) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall30/` |
+| Single-task Wheel @ 10 Hz, wall 300 s (`RT_PROFILE_WHEEL_10HZ`, REC_CAP 3100) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall300/` |
 | Concurrent Dual @ 100 Hz / 100 Hz, wall 10 s | `logs/freertos/dmr_gap_fill/dual_100Hz100Hz_wall10/` |
 | Campaign summaries | `logs/freertos/dmr_gap_fill/DMR_GAP_FILL_SUMMARY.md`, `dmr_gap_fill_summary.csv`, `campaign_run_status_all.csv` |
+
+`wall300` cells: `noattest` + `original` for \(B\in\{64,128,256,512,1024,2048,4096\}\).
+Profile/harness: `firmware/freertos/NonSecure/Inc/rt_experiment_profile.h` (`RT_PROFILE_WHEEL_10HZ`),
+`harnesses/freertos/authreq_dmr_gap_fill.ps1`.
 
 Each cell directory mirrors the Dual-1000 layout (`*_uart_capture.txt`,
 `*_uart_capture_timestamped.txt`, `*_run_meta.txt`, Secure/NonSecure build logs).
@@ -252,6 +257,7 @@ NS256 formal DMR raw trees that back the FreeRTOS numbers in revised Tables 1 / 
 
 | Manuscript | Workload | Path |
 |---|---|---|
+| **Table 1** | Single-task Speed Sensor 10 Hz (`Wheel10Hz`, wall 300 s, \(N=2999\)): `no-att` + `original`, \(B\in\{64..4096\}\) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall300/` |
 | **Table 1** | Single-task Speed Sensor 100 Hz (`Wheel100Hz`, wall 30 s, \(N=2999\)): `no-att` + `original`, \(B\in\{64..4096\}\) | `logs/freertos/dmr_Wheel100Hz/` |
 | **Table 1** | Single-task Speed Sensor 1000 Hz (`Wheel1000Hz`, wall 3 s, \(N=2999\)): `no-att` + `original`, \(B\in\{64..4096\}\) | `logs/freertos/dmr_Wheel1000Hz/` |
 | **Tables 6–7** | Concurrent Dual 10 Hz (`dmr_10Hz10Hz*`, wall 30 s, \(N=300\)/task): `no-att`+`original` all \(B\); `prng`/`fpe` at \(B\in\{1024,2048,4096\}\) | `logs/freertos/dmr_10Hz10Hz/` |

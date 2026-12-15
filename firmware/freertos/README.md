@@ -53,7 +53,10 @@ Host capture / sweep scripts live in
 [`../../harnesses/freertos/`](../../harnesses/freertos/).
 Finalized AuthReq logs live in
 [`../../logs/freertos/`](../../logs/freertos/)
-(including `dmr_gap_fill/` for Wheel-10 Hz and Dual-100 Hz AuthReq DMR).
+(including `dmr_gap_fill/single_wheel_10Hz_wall300/` for Wheel-10 Hz wall300
+and Dual-100 Hz AuthReq DMR). Single-task 10 Hz wall300 uses
+`RT_PROFILE_WHEEL_10HZ` in `NonSecure/Inc/rt_experiment_profile.h`
+(300 s obs, `RT_OBS_REC_CAP=3100`).
 
 ## Secure `UpdateCounter` order
 
