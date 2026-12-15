@@ -10,8 +10,8 @@ Offline report for the post-KDF, T=1, NS256 formal deadline-miss ratio. The scri
 | Wheel 100 Hz, 30 s | `../dmr_Wheel100Hz/dmr_Wheel100Hz_*` | `DMR_ANCHOR method=systick_edge`, release origin `tick0_tim2_us` |
 | Wheel 1000 Hz, 3 s | `../dmr_Wheel1000Hz/dmr_Wheel1000Hz_*` | Same systick-edge anchor |
 
-Only the Table 1 / 6 / 7 mode×\(B\) cells listed in `ARTIFACT_MANIFEST.md` are shipped
-(no jitter archives). See that file for CSV headers and Fixed Formal DMR.
+Only the Table 1 / 6 mode×\(B\) cells listed in `ARTIFACT_MANIFEST.md` are shipped.
+See that file for CSV headers and Fixed Formal DMR.
 
 ## Reproduce
 

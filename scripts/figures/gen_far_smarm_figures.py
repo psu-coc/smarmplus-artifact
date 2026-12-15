@@ -395,7 +395,7 @@ def main() -> int:
 
     plotted: dict[int, dict[str, np.ndarray]] = {}
     ylims = {}
-    # Paper figure names used by smarmplus_main.tex (Fig. 8 three-in-a-row).
+    # Paper figure names used by smarmplus_main.tex (Fig. 6, panels (a)-(c)).
     paper_names = {10: "far_10", 100: "far_100", 1000: "far_1000"}
     for freq in FREQS:
         for stem_name in (f"far_smarm_{freq}hz", paper_names[freq]):

@@ -1,4 +1,4 @@
-# FreeRTOS formal DMR raw logs (Tables 1, 6, 7)
+# FreeRTOS formal DMR raw logs (Tables 1 and 6)
 
 NS256 (`ATTEST_NS_256K_REGION=1`, region `0x08040000/0x40000`), `RT_DMR_FORMAL=1`,
 T=1, relative deadline \(D=P\). Captures were copied from the Windows experiment tree
@@ -8,9 +8,10 @@ T=1, relative deadline \(D=P\). Captures were copied from the Windows experiment
 
 | Manuscript | Workload | Relative path |
 |---|---|---|
+| Table 1 | Single-task Speed Sensor 10 Hz (wall 300 s, \(N=2999\)) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall300/` |
 | Table 1 | Single-task Speed Sensor 100 Hz (wall 30 s, \(N=2999\)) | `logs/freertos/dmr_Wheel100Hz/` |
 | Table 1 | Single-task Speed Sensor 1000 Hz (wall 3 s, \(N=2999\)) | `logs/freertos/dmr_Wheel1000Hz/` |
-| Tables 6–7 | Concurrent Sonar+Speed Dual 10 Hz (wall 30 s, \(N=300\)/task) | `logs/freertos/dmr_10Hz10Hz/` |
+| Table 6 | Concurrent Sonar+Speed Dual 10 Hz (wall 30 s, \(N=300\)/task) | `logs/freertos/dmr_10Hz10Hz/` |
 | Summaries | Frozen CSV/MD + offline recompute helper | `logs/freertos/dmr_formal_final/` |
 
 ### Modes included

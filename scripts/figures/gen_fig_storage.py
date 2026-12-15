@@ -1,4 +1,4 @@
-"""Regenerate fig_storage.pdf (Fig. 9): analytical permutation-state storage.
+"""Regenerate fig_storage.pdf (Fig. 7): analytical permutation-state storage.
 
 |M| = 256 KiB, n = |M| / B.
   SMARM       : bit-packed sigma, n * ceil(log2 n) bits

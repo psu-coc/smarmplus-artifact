@@ -46,7 +46,7 @@ Sweep 1 (single-task Wheel 10 Hz) uses **wall30** as requested (~299 eligible af
 
 ## Paper-oriented takeaway
 
-- **Table 2 gap (single-task 10 Hz):** AuthReq original SMARM → DMR = **0** for all `B ≤ 1024`, and **≈0.988** at `B=2048/4096` (same qualitative boundary as 100/1000 Hz).
+- **Single-task 10 Hz, wall 30 s (legacy; Table 1 now uses `single_wheel_10Hz_wall300/`):** AuthReq original SMARM → DMR = **0** for all `B ≤ 1024`, and observed ratio **≈0.988** at `B=2048/4096` (same qualitative boundary as 100/1000 Hz).
 - **Appendix dual-100 Hz gap:** AuthReq original/PRNG/FPE → DMR = **0** at `B ≤ 1024`, and **≈0.996–0.997** at `B=2048/4096` (both tasks).
 - No-attestation baselines: DMR = **0** in both sweeps.
 

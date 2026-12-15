@@ -19,10 +19,6 @@ __pycache__/
 *.pyc
 scripts/**/out/
 
-# Host-only jitter archives must stay out of the public artifact.
-# Jitter was removed from the manuscript; keep captures outside this repo.
-jitter_local_archive/
-**/jitter_local_archive/
 
 # Keep finalized UART / meter capture blobs under logs/ (serial captures, not firmware images).
 !logs/
@@ -49,5 +45,3 @@ logs/zephyr/**/__pycache__/
 logs/zephyr/**/*.build.log
 logs/zephyr/**/*.flash*.log
 
-# Jitter outputs under logs/ stay local (manuscript no longer reports jitter).
-logs/**/*jitter*

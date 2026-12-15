@@ -161,7 +161,7 @@ keeps the concurrent schema and records `sonar_n=0`. Pair the flag with
 
 | Profile | Extra flags | Window |
 |---|---|---|
-| Wheel10 | `-DSMARM_MT_HZ=10` | 30 s |
+| Wheel10 | `-DSMARM_MT_HZ=10` | 300 s |
 | Wheel100 | `-DSMARM_MT_HZ=100` | 30 s |
 | Wheel1000 | `-DSMARM_MT_HZ=1000` | 3 s |
 
@@ -195,15 +195,13 @@ west build -b nucleo_l552ze_q/stm32l552xx/ns -d build-wheel -p always \
 | DMR UART | `logs/zephyr/dmr_1000Hz1000Hz/raw/` | 9 |
 | DMR summary | `logs/zephyr/dmr_1000Hz1000Hz/` | CSV + Markdown |
 | Appendix C Dual 10/100 Hz | `logs/zephyr/zephyr_dmr_gap_fill/` | 20 UART cells + `SUMMARY.md` |
-| Table 1 Wheel-only DMR | `logs/zephyr/zephyr_single_wheel_dmr/` | 12 UART cells + `SUMMARY.md` |
+| Table 1 Wheel-only DMR | `logs/zephyr/zephyr_single_wheel_dmr/` | 10 Hz: `wall300/` (8 cells); 100/1000 Hz: `raw/` (8 cells) |
 | Table 3 runtime @ 1000 Hz | `logs/zephyr/zephyr_runtime_1000hz/` | 21 cells, \(B=64..4096\), three modes |
 | Table 4 energy @ \(B=1024\) | `logs/zephyr/energy_fnb58/` | 3 modes (also summarized in `zephyr_runtime_1000hz/SUMMARY.md`) |
 
 ### What those new summaries contain
 
-- **Table 1** (`zephyr_single_wheel_dmr/SUMMARY.md`): Speed Sensor DMR for `no-att` and SMARM `original`. At \(B=1024\) every rate is DMR 0.0000. At 10 Hz, \(B=2048/4096\) DMR is 0.9896 / 0.9898. At 100 Hz, 0.9990 / 0.9990. At 1000 Hz, 0.9974 / 0.9979.
+- **Table 1** (`zephyr_single_wheel_dmr/SUMMARY.md`): Speed Sensor DMR for `no-att` and SMARM `original`, about 3,000 releases per rate (10 Hz / 300 s, 100 Hz / 30 s, 1000 Hz / 3 s). At \(B \le 1024\) every rate is DMR 0. Fixed formal DMR at \(B=2048/4096\): 10 Hz 0.9993 / 0.9997, 100 Hz 0.9993 / 0.9997, 1000 Hz 0.9983 / 0.9993 (`scripts/reproduce_paper_dmr.py`).
 - **Table 3** (`zephyr_runtime_1000hz/SUMMARY.md`): end-to-end runtime means (ms) at 1000 Hz. SMARM \(B=64..4096\): 289, 248, 227, 217, 212, 208, 206. SMARM+PRNG: 3236, 985, 412, 264, 224, 211, 207. SMARM+FPE: 3834, 2020, 1113, 660, 433, 319, 261. Std is 0.00 ms on every cell.
 - **Table 4** (`energy_fnb58/`, repeated in the runtime summary): gross board energy at \(B=1024\) is 68.805 mJ (SMARM), 72.662 mJ (SMARM+PRNG, +5.61%), 141.989 mJ (SMARM+FPE, +106.36%).
 - **Appendix C** (`zephyr_dmr_gap_fill/SUMMARY.md` plus existing `dmr_1000Hz1000Hz/`): concurrent Sonar + Speed at 10 Hz and 100 Hz for `no-att` and all three shuffle modes at \(B \in \{1024,2048,4096\}\). The 1000 Hz block of that summary points at the existing Dual-1000 logs and was not re-run.
-
-Jitter captures are not part of this package. Keep them in a `jitter_local_archive/` directory outside the repo.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reproduce the deadline-miss ratios (DMR) reported in the paper
-(Table 1, Table 6, Table 7) from the raw formal_dmr.csv blocks in logs/.
+(Table 1 and Table 6) from the raw formal_dmr.csv blocks in logs/.
 
 Paper definition ("fixed formal DMR"):
   N_jobs = periodic releases whose deadline (D = P) falls inside the
@@ -227,14 +227,15 @@ def main():
             print(f"{osn:12} {hz:>4} Hz {nj:>7} {s_na:>7} {s_small:>14} "
                   f"{s_big[0]:>8} {s_big[1]:>8}")
 
-    print("\n=== Table 6: FreeRTOS dual Sonar+Speed, SMARM, fixed formal DMR ===")
+    print("\n=== Appendix C: FreeRTOS dual Sonar+Speed, baseline SMARM sweep "
+          "(B = 64..4096), fixed formal DMR ===")
     for hz in (10, 100):
         wl = f"dual-{hz}Hz"
         na = get("FreeRTOS", wl, "no-att", None)
         rows = {b: get("FreeRTOS", wl, "SMARM", b)
                 for b in (64, 128, 256, 512, 1024, 2048, 4096)}
         if not na and not any(rows.values()):
-            missing.append(f"Table 6: FreeRTOS dual {hz} Hz (no captures)")
+            missing.append(f"Appendix C sweep: FreeRTOS dual {hz} Hz (no captures)")
             print(f"{hz:>4} Hz  -- no captures in logs/ --")
             continue
         have = [b for b, c in rows.items() if c]
@@ -253,7 +254,7 @@ def main():
         print(f"        B=2048 min/max over tasks = {bigmin[0]:.4f}/{big[0]:.4f}"
               f"   B=4096 min/max = {bigmin[1]:.4f}/{big[1]:.4f}")
 
-    print("\n=== Table 7: dual Sonar+Speed, all schemes; min over tasks and "
+    print("\n=== Table 6: dual Sonar+Speed, all schemes; min over tasks and "
           "schemes, floored to 3 decimals ===")
     print(f"{'Freq':8} {'OS':12} {'B=1024 max':>10} "
           f"{'B=2048 min':>11} {'(floor)':>8} {'B=4096 min':>11} {'(floor)':>8}"
@@ -274,7 +275,7 @@ def main():
                         present.append(f"{mode[6:] or 'orig'}{b}")
                 vals[b] = ds
             if not any(vals.values()):
-                missing.append(f"Table 7: {osn} dual {hz} Hz (no captures)")
+                missing.append(f"Table 6: {osn} dual {hz} Hz (no captures)")
                 print(line + "   -- no captures in logs/ --")
                 continue
             m1 = f"{max(vals[1024]):.4f}" if vals[1024] else "n/a"
@@ -290,11 +291,11 @@ def main():
             line += (f" {out[0]:>10} {out[1]:>11} {out[2]:>8} {out[3]:>11}"
                      f" {out[4]:>8}  {len(present)}/{n_expect}")
             if len(present) < n_expect:
-                missing.append(f"Table 7: {osn} dual {hz} Hz has "
+                missing.append(f"Table 6: {osn} dual {hz} Hz has "
                                f"{len(present)}/{n_expect} scheme-B cells")
             print(line)
     if overall:
-        print(f"\nTable 7 / Appendix C: minimum DMR at B>=2048 = "
+        print(f"\nTable 6 / Appendix C: minimum DMR at B>=2048 = "
               f"{min(overall):.4f} ({100 * min(overall):.2f}%), floored "
               f"{100 * floor3(min(overall)):.1f}%")
 
@@ -314,7 +315,7 @@ def main():
         for m in missing:
             print("  -", m)
     else:
-        print("\nAll Table 1/6/7 cells are reproducible from logs/ "
+        print("\nAll Table 1/6 cells are reproducible from logs/ "
               "(0 missing).")
     return 0
 
