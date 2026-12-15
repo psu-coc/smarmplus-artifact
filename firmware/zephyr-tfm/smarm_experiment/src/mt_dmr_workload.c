@@ -652,7 +652,7 @@ static void phase2_try_dump_csv(void)
 	       "schedule_to_finish is NOT formal release-to-completion response.\n"
 	       "OBS: starts/comps if TIM2 stamp in [T0,Tend). "
 	       "s_exec=post-DelayUntil (Wheel: window_end). "
-	       "Formal DMR/jitter offline via release map — lattice flags != DMR.\n");
+	       "Formal DMR offline via release map — lattice flags != DMR.\n");
 
 	{
 		dmr_tick_anchor_t end_anchor;

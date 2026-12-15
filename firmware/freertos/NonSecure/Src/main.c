@@ -1846,7 +1846,7 @@ static void phase2_try_dump_csv(void)
 #if RT_WALL_OBS_ENABLE
         "OBS: starts/comps if TIM2 stamp in [T0,Tend). "
         "s_exec=post-DelayUntil (Wheel: window_end). "
-        "Formal DMR/jitter offline via release map — lattice flags != DMR.\r\n"
+        "Formal DMR offline via release map — lattice flags != DMR.\r\n"
 #endif
         ;
     ns_uart_transmit((const uint8_t *)note, (uint16_t)(sizeof(note) - 1U));

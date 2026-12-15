@@ -12,7 +12,7 @@
  * Instrumentation: two concurrent Non-Secure app tasks (I1/I2) @ 2 Hz.
  * Embedded representative security segment inside each job (no CM_SecureTask).
  * Ratio R = C_sec/C_app * 100%; fixed total C_sec+C_app = 200000 us every cell.
- * UART raw CMI_EVT; FAR/jitter offline.
+ * UART raw CMI_EVT; FAR offline.
  */
 #ifndef CONTROLLED_MODEL_CFG_H
 #define CONTROLLED_MODEL_CFG_H
