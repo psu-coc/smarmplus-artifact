@@ -51,4 +51,3 @@ logs/zephyr/**/*.flash*.log
 
 # Jitter outputs under logs/ stay local (manuscript no longer reports jitter).
 logs/**/*jitter*
-

@@ -85,8 +85,11 @@ def classify(path):
     if "/freertos/" in p:
         osname = "FreeRTOS"
         m = re.search(r"/dmr_Wheel(\d+)Hz/", p)
-        if "single_wheel_10Hz_wall30" in p:
+        # Prefer wall300 (~3000 releases) for Table 1 10 Hz; skip legacy wall30.
+        if "single_wheel_10Hz_wall300" in p:
             wl = "single-10Hz"
+        elif "single_wheel_10Hz_wall30" in p:
+            return None
         elif m:
             wl = f"single-{m.group(1)}Hz"
         elif "/dmr_10Hz10Hz/" in p:
@@ -106,9 +109,17 @@ def classify(path):
     if "/zephyr/" in p:
         osname = "Zephyr/TF-M"
         name = path.stem
+        # Table 1 10 Hz uses wall300/ (~3000 releases). Skip legacy top-level
+        # hz10_* wall30 captures under zephyr_single_wheel_dmr/raw/.
         if "zephyr_single_wheel_dmr" in p:
-            hz = re.match(r"hz(\d+)_", name).group(1)
-            wl = f"single-{hz}Hz"
+            if "/wall300/" in p:
+                hz = re.match(r"hz(\d+)_", name).group(1)
+                wl = f"single-{hz}Hz"
+            elif re.match(r"hz10_", name):
+                return None
+            else:
+                hz = re.match(r"hz(\d+)_", name).group(1)
+                wl = f"single-{hz}Hz"
         elif "zephyr_dmr_gap_fill" in p:
             hz = re.match(r"hz(\d+)_", name).group(1)
             wl = f"dual-{hz}Hz"

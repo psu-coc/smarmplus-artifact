@@ -17,7 +17,7 @@ Board: **STM32 NUCLEO-L552ZE-Q** · attested Non-Secure window **256 KiB @ `0x08
 | [`harnesses/zephyr/`](harnesses/zephyr/) | Zephyr FAR sweep, FNB58 energy, Dual-1000 Hz DMR capture/analyze |
 | [`logs/freertos/`](logs/freertos/) | Finalized FreeRTOS AuthReq raw/summary logs |
 | [`logs/zephyr/`](logs/zephyr/) | Finalized Zephyr AuthReq raw/summary logs |
-| [`scripts/`](scripts/) | Figure generators + offline table/jitter analysis |
+| [`scripts/`](scripts/) | Figure generators + `reproduce_paper_dmr.py` (Tables 1/6/7) |
 
 ## Directory layout
 
@@ -37,31 +37,36 @@ smarmplus-artifact/
 │   │   ├── far_continuous/       # FreeRTOS FAR rounds used for Fig. 8
 │   │   ├── energy_fnb58/
 │   │   ├── dmr_1000Hz1000Hz/     # Dual-1000 Hz formal_dmr UART captures
-│   │   ├── dmr_gap_fill/         # Wheel-10 Hz + Dual-100 Hz AuthReq DMR gap-fill
+│   │   ├── dmr_gap_fill/         # Wheel-10 wall300 + Dual-100 AuthReq DMR
 │   │   ├── dmr_Wheel100Hz/       # Table 1 FreeRTOS Wheel 100 Hz formal DMR
 │   │   ├── dmr_Wheel1000Hz/      # Table 1 FreeRTOS Wheel 1000 Hz formal DMR
 │   │   ├── dmr_10Hz10Hz/         # Tables 6–7 FreeRTOS Dual-10 Hz formal DMR
-│   │   ├── dmr_formal_final/     # FINAL_DMR_* summaries + reproduce helper
+│   │   ├── dmr_formal_final/     # FINAL_DMR_* summaries + schema notes
 │   │   ├── dmr_baseline/         # no-attest Dual-1000 Hz formal_dmr.csv
-│   │   ├── footprint/            # .map / .su / CSV (no .elf)
-│   │   └── analysis/             # offline jitter/RT summary CSV
+│   │   └── footprint/            # .map / .su / CSV (no .elf)
 │   └── zephyr/
 │       ├── far/                  # AuthReq FAR captures (+ progress-ledger.json)
 │       ├── energy_fnb58/         # Table 4 gross board energy @ B=1024
 │       ├── dmr_1000Hz1000Hz/     # Appendix C Dual-1000 Hz formal DMR
 │       ├── zephyr_dmr_gap_fill/  # Appendix C Dual-10 Hz and Dual-100 Hz
-│       ├── zephyr_single_wheel_dmr/ # Table 1 Wheel-only 10/100/1000 Hz
+│       ├── zephyr_single_wheel_dmr/ # Table 1 Wheel-only (wall300/ for 10 Hz)
 │       └── zephyr_runtime_1000hz/   # Table 3 runtime @ 1000 Hz (B=64..4096)
 └── scripts/
     ├── requirements.txt
+    ├── reproduce_paper_dmr.py    # Tables 1 / 6 / 7 Fixed Formal DMR
     ├── figures/                  # gen_far_*, gen_fig_runtime_*, gen_fig_storage*
-    └── analysis/                 # authreq_offline_jitter_rt.py, summarizers
+    └── analysis/                 # offline summarizers
 ```
 
-**Local-only (not in this repo):** inter-start jitter was removed from the revised
-manuscript. Keep those captures in a `jitter_local_archive/` directory outside this
-clone (this Linux host uses `~/jitter_local_archive/`). That name is gitignored and
-must not be copied under `logs/`.
+**Observation windows (NS RAM).** Single-task Speed Sensor DMR uses ~3,000
+periodic releases at every rate: **10 Hz / 300 s**, **100 Hz / 30 s**, **1000 Hz / 3 s**
+(\(N_{\mathrm{jobs}}\approx 2999\) after right-censoring). Concurrent Sonar+Speed dual
+logs are shorter because dual 16 B ledgers must fit in **96 KiB** Non-Secure SRAM:
+**Dual-10 Hz / 30 s**, **Dual-100 Hz / 10 s**, **Dual-1000 Hz / 1.5 s**.
+
+**Local-only:** inter-start jitter was removed from the revised manuscript. Keep any
+legacy jitter captures in a host-side `jitter_local_archive/` outside this clone
+(gitignored); do not copy them under `logs/`.
 
 ## Hardware and toolchain
 
@@ -141,7 +146,7 @@ which does not start `SonarTask`. `SMARM_MT_HZ` selects the rate and observation
 `SMARM_MT_NO_ATTEST=1` is the `no-att` baseline (attest task not started).
 
 ```bash
-# Table 1 — Wheel-only, 10 Hz / wall 30 s, SMARM original, B=1024
+# Table 1 — Wheel-only, 10 Hz / wall 300 s, SMARM original, B=1024
 west build -b nucleo_l552ze_q/stm32l552xx/ns -d build-wheel -p always \
   samples/tfm_integration/smarm_experiment -- \
   -DSMARM_MT1000_ENABLE=1 \
@@ -166,8 +171,9 @@ west build -b nucleo_l552ze_q/stm32l552xx/ns -d build-dual -p always \
   -DATTEST_DMA_GUARD=1
 ```
 
-`SMARM_MT_HZ=10` is wall 30 s, `100` is wall 10 s (concurrent) or wall 30 s (wheel-only),
-and `1000` is wall 1.5 s (concurrent) or wall 3 s (wheel-only). Defaults
+Wheel-only (`SMARM_MT_WHEEL_ONLY=1`): `HZ=10` → wall **300 s**, `HZ=100` → wall 30 s,
+`HZ=1000` → wall 3 s (~3,000 releases each). Concurrent dual: `HZ=10` → wall 30 s,
+`HZ=100` → wall 10 s, `HZ=1000` → wall 1.5 s (96 KiB dual-ledger limit). Defaults
 (`SMARM_MT_HZ=1000`, `SMARM_MT_WHEEL_ONLY=0`, `SMARM_MT_NO_ATTEST=0`) reproduce the
 existing Dual-1000 Hz cell.
 
@@ -180,6 +186,9 @@ From the repository root:
 ```bash
 pip install -r scripts/requirements.txt
 
+# Tables 1 / 6 / 7 — Fixed Formal DMR from packaged raw logs (reviewer check)
+python scripts/reproduce_paper_dmr.py
+
 # Fig. 8 — FAR panels (far_1000 / far_100 / far_10)
 python scripts/figures/gen_far_smarm_figures.py
 
@@ -188,13 +197,12 @@ python scripts/figures/gen_fig_storage.py
 
 # Fig. 10 — AuthReq runtime overhead vs SMARM
 python scripts/figures/gen_fig_runtime_overhead.py
-
-# Offline Dual-1000 Hz jitter helper (not a revised-manuscript table)
-python scripts/analysis/authreq_offline_jitter_rt.py
 ```
 
-Outputs are written under `scripts/**/out/` (gitignored). Finalized paper CSVs also
-remain under `logs/freertos/analysis/` and `logs/*/.../summary/`.
+Outputs for figure scripts are under `scripts/**/out/` (gitignored).
+`reproduce_paper_dmr.py` prints Fixed Formal DMR =
+\((N_{\mathrm{jobs}}-N_{\mathrm{ontime}})/N_{\mathrm{jobs}}\) from `formal_dmr.csv`
+blocks in `logs/` (Table 1 single-task ~2999 jobs; dual windows as above).
 
 ## Artifact-to-paper mapping
 
@@ -219,13 +227,16 @@ are in [Zephyr/TF-M datasets](#zephyrtf-m-datasets-revised-manuscript) below.
 
 | Paper item | Manuscript label | Firmware / mode | Log / input | Script / notes |
 |---|---|---|---|---|
-| **Table 2** RT methodology | `tab:rt-methodology` | — | — | Descriptive (FAR / DMR / jitter workloads) |
-| **Table 3** (earlier draft numbering) / revised **Table 1** Speed Sensor DMR | `tab:smarm-dmr` | FreeRTOS NS256 formal DMR, Speed Sensor 100/1000 Hz | `logs/freertos/dmr_Wheel100Hz/`, `logs/freertos/dmr_Wheel1000Hz/`; Dual-10 under `logs/freertos/dmr_10Hz10Hz/`; Wheel-10 / Dual-100 AuthReq gap-fill under `logs/freertos/dmr_gap_fill/` | Count `status=ontime` in `*_formal_dmr.csv`; see `dmr_formal_final/ARTIFACT_MANIFEST.md` |
-| **Table 4** (earlier draft: inter-start jitter) | `tab:smarm-jitter` | Removed from the revised manuscript | Historical FreeRTOS Dual-1000 captures remain under `logs/freertos/`; new jitter outputs stay in local `jitter_local_archive/` and are gitignored | `scripts/analysis/authreq_offline_jitter_rt.py` (offline only; not a paper table) |
-| **Table 5** Secure footprint | `tab:footprint` | FreeRTOS AuthReq Secure ELF/MAP, GCC 13.3.1 `-Os` | `logs/freertos/footprint/` (`.map`, `.su`, CSV; no `.elf`) | `harnesses/freertos/authreq_footprint_analyze.py` / `scripts/analysis/authreq_footprint_analyze.py` |
-| **Table 6** end-to-end runtime | `tab:runtime_overhead` | FreeRTOS AuthReq all modes × \(B\) @ 1000 Hz | `logs/freertos/far/summary/authreq_256k_sweep_summary.csv` (+ raw under `logs/freertos/far/raw/`) | `harnesses/freertos/authreq_analyze_sweep.ps1` |
+| **Table 1** Speed Sensor DMR | `tab:smarm-dmr` | FreeRTOS + Zephyr single-task Wheel, ~3,000 releases (10 Hz/300 s, 100 Hz/30 s, 1000 Hz/3 s) | FreeRTOS: `dmr_gap_fill/single_wheel_10Hz_wall300/`, `dmr_Wheel100Hz/`, `dmr_Wheel1000Hz/`; Zephyr: `zephyr_single_wheel_dmr/wall300/` + 100/1000 Hz raw | `scripts/reproduce_paper_dmr.py` |
+| **Table 2** RT methodology | `tab:rt-methodology` | — | — | Descriptive (FAR / DMR / dual windows) |
+| **Table 5** Secure footprint | `tab:footprint` | FreeRTOS AuthReq Secure ELF/MAP, GCC 13.3.1 `-Os` | `logs/freertos/footprint/` (`.map`, `.su`, CSV; no `.elf`) | `harnesses/freertos/authreq_footprint_analyze.py` |
+| **Tables 6–7** concurrent DMR | dual Sonar+Speed | FreeRTOS + Zephyr dual (30 s / 10 s / 1.5 s windows) | `logs/freertos/dmr_10Hz10Hz/`, `dmr_gap_fill/dual_100Hz100Hz_wall10/`, `dmr_1000Hz1000Hz/`; Zephyr dual under `zephyr_dmr_gap_fill/` + `dmr_1000Hz1000Hz/` | `scripts/reproduce_paper_dmr.py` |
 | **Table 8** energy @ \(B=1024\) | `tab:energy` | FreeRTOS AuthReq, FNB58 + 1000 Hz task | `logs/freertos/energy_fnb58/` | `harnesses/freertos/authreq_energy_summarize.py` |
 | **Table 9** related-work comparison | `tab:related` | — | — | Qualitative comparison table (no board log) |
+
+Inter-start jitter is **not** a revised-manuscript table; do not treat
+`scripts/analysis/authreq_offline_jitter_rt.py` or host `jitter_local_archive/` as
+reviewer deliverables.
 
 Appendix Dual-1000 Hz DMR (FreeRTOS + Zephyr):  
 `logs/freertos/dmr_1000Hz1000Hz/` and `logs/zephyr/dmr_1000Hz1000Hz/`  
@@ -238,8 +249,8 @@ cells (no hardware re-run required to inspect these finalized UART trees):
 
 | Workload | Path |
 |---|---|
-| Single-task Wheel @ 10 Hz, wall 30 s (legacy gap-fill) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall30/` |
-| Single-task Wheel @ 10 Hz, wall 300 s (`RT_PROFILE_WHEEL_10HZ`, REC_CAP 3100) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall300/` |
+| Single-task Wheel @ 10 Hz, wall **300 s** (Table 1; `RT_PROFILE_WHEEL_10HZ`, REC_CAP 3100) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall300/` |
+| Single-task Wheel @ 10 Hz, wall 30 s (legacy; skipped by `reproduce_paper_dmr.py`) | `logs/freertos/dmr_gap_fill/single_wheel_10Hz_wall30/` |
 | Concurrent Dual @ 100 Hz / 100 Hz, wall 10 s | `logs/freertos/dmr_gap_fill/dual_100Hz100Hz_wall10/` |
 | Campaign summaries | `logs/freertos/dmr_gap_fill/DMR_GAP_FILL_SUMMARY.md`, `dmr_gap_fill_summary.csv`, `campaign_run_status_all.csv` |
 
@@ -277,7 +288,7 @@ No hardware re-run is required to read these trees.
 
 | Manuscript item | What it reports | Path |
 |---|---|---|
-| **Table 1** single-task Speed Sensor DMR | Wheel-only `no-att` and SMARM `original` at 10 Hz (wall 30 s), 100 Hz (wall 30 s), and 1000 Hz (wall 3 s); \(B \in \{1024,2048,4096\}\) | `logs/zephyr/zephyr_single_wheel_dmr/` |
+| **Table 1** single-task Speed Sensor DMR | Wheel-only `no-att` and SMARM `original` at 10 Hz (wall **300 s** under `wall300/`), 100 Hz (wall 30 s), and 1000 Hz (wall 3 s); ~3,000 releases; \(B \in \{64..4096\}\) for FreeRTOS parity cells | `logs/zephyr/zephyr_single_wheel_dmr/` (`wall300/` for 10 Hz) |
 | **Table 3** end-to-end runtime | SMARM / SMARM+PRNG / SMARM+FPE, \(B = 64..4096\), NormalTask @ 1000 Hz, 10 rounds | `logs/zephyr/zephyr_runtime_1000hz/` |
 | **Table 4** gross board energy | Same three modes at \(B=1024\), FNB58, 1000 Hz (raw meter logs unchanged) | `logs/zephyr/energy_fnb58/` (summary also in `zephyr_runtime_1000hz/SUMMARY.md`) |
 | **Appendix C** concurrent Sonar + Speed DMR | Dual 10 Hz (wall 30 s) and Dual 100 Hz (wall 10 s), `no-att` plus `original`/`prng`/`fpe` at \(B \in \{1024,2048,4096\}\); Dual 1000 Hz (wall 1.5 s) is the existing log | `logs/zephyr/zephyr_dmr_gap_fill/` and `logs/zephyr/dmr_1000Hz1000Hz/` |
@@ -297,24 +308,14 @@ python3 scripts/reproduce_paper_dmr.py            # prints Tables 1, 6, 7
 python3 scripts/reproduce_paper_dmr.py --csv dmr.csv   # every cell, both ratios
 ```
 
-### Table 1 — `logs/zephyr/zephyr_single_wheel_dmr/SUMMARY.md`
+### Table 1 — Fixed Formal DMR (scripts/reproduce_paper_dmr.py)
 
-12 cells (`no-att` and SMARM `original` × three rates × \(B \in \{1024,2048,4096\}\)). Build with `-DSMARM_MT1000_ENABLE=1 -DSMARM_MT_WHEEL_ONLY=1`.
-
-| Rate | Mode | \(B\) | Eligible | Ontime | Missed | Censored | DMR |
-|---|---|---:|---:|---:|---:|---:|---:|
-| 10 Hz | no-att | — | 299 | 299 | 0 | 2 | 0.0000 |
-| 10 Hz | original | 1024 | 299 | 299 | 0 | 2 | 0.0000 |
-| 10 Hz | original | 2048 | 192 | 2 | 190 | 0 | 0.9896 |
-| 10 Hz | original | 4096 | 98 | 1 | 97 | 0 | 0.9898 |
-| 100 Hz | no-att | — | 2999 | 2999 | 0 | 2 | 0.0000 |
-| 100 Hz | original | 1024 | 2999 | 2999 | 0 | 2 | 0.0000 |
-| 100 Hz | original | 2048 | 1913 | 2 | 1911 | 0 | 0.9990 |
-| 100 Hz | original | 4096 | 972 | 1 | 971 | 0 | 0.9990 |
-| 1000 Hz | no-att | — | 2998 | 2998 | 0 | 2 | 0.0000 |
-| 1000 Hz | original | 1024 | 2998 | 2998 | 0 | 2 | 0.0000 |
-| 1000 Hz | original | 2048 | 1921 | 5 | 1916 | 0 | 0.9974 |
-| 1000 Hz | original | 4096 | 971 | 2 | 969 | 0 | 0.9979 |
+Paper Table 1 uses Fixed Formal DMR with \(N_{\mathrm{jobs}}pprox 2999\) at every rate
+(10 Hz / wall 300 s under wall300/; 100 Hz / 30 s; 1000 Hz / 3 s). Run
+python scripts/reproduce_paper_dmr.py for the authoritative cells. Observed-row
+ratios in older SUMMARY.md snippets (wall-30 eligible ≈299) are **not** the paper
+table; legacy top-level 
+aw/hz10_* wall-30 captures are skipped by the script.
 
 ### Table 3 — `logs/zephyr/zephyr_runtime_1000hz/SUMMARY.md`
 
