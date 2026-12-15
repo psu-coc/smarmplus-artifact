@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Single-task Speed Sensor (Wheel) AuthReq DMR for Zephyr/TF-M NS256.
 
-12 cells: {10 Hz wall30, 100 Hz wall30, 1000 Hz wall3} x
-{no-att, original@B=1024, original@B=2048, original@B=4096}.
+Default 12 cells: {100 Hz wall30, 1000 Hz wall3} x
+{no-att, original@B=1024/2048/4096} plus legacy paths.
+10 Hz wall300 campaign: no-att + original@B in
+{64,128,256,512,1024,2048,4096} (8 cells) under wall300/.
 
 Requires -DSMARM_MT_WHEEL_ONLY=1 on the MT1000 harness. Writes only under
 zephyr_single_wheel_dmr/; does not touch concurrent Dual DMR logs or .tex.
@@ -43,6 +45,7 @@ CSV_HEADER = (
     "T0_us,Tend_us,tick0,tick0_tim2_us,period_us,D_equals_P"
 )
 BLOCKS = (1024, 2048, 4096)
+BLOCKS_WALL300 = (64, 128, 256, 512, 1024, 2048, 4096)
 ENV = os.environ.copy()
 ENV["ZEPHYR_BASE"] = str(REPO)
 ENV["ZEPHYR_SDK_INSTALL_DIR"] = str(SDK)
@@ -51,14 +54,15 @@ SWEEPS = (
     {
         "hz": 10,
         "profile": "Wheel10",
-        "run": "wall30",
-        "duration_us": 30_000_000,
+        "run": "wall300",
+        "duration_us": 300_000_000,
         "period_us": 100_000,
-        "nominal": 300,
-        "hard": 200.0,
-        "inactivity": 75.0,
-        # Large B leaves fewer ledger rows (same as Dual gap-fill B=2048/4096).
-        "gate": (90, 320),
+        "nominal": 3000,
+        "hard": 420.0,
+        # Quiet until dump: warm 2s + obs 300s; must exceed that quiet window.
+        "inactivity": 360.0,
+        "gate": (400, 3100),
+        "blocks": BLOCKS_WALL300,
     },
     {
         "hz": 100,
@@ -70,6 +74,7 @@ SWEEPS = (
         "hard": 180.0,
         "inactivity": 75.0,
         "gate": (300, 3050),
+        "blocks": BLOCKS,
     },
     {
         "hz": 1000,
@@ -81,6 +86,7 @@ SWEEPS = (
         "hard": 150.0,
         "inactivity": 60.0,
         "gate": (400, 3050),
+        "blocks": BLOCKS,
     },
 )
 
@@ -261,7 +267,7 @@ def cell_name(spec: dict, mode: str, block: int) -> str:
 
 def cells_for(spec: dict):
     out = [("no-att", 0, 1024)]
-    for b in BLOCKS:
+    for b in spec.get("blocks", BLOCKS):
         out.append(("original", 0, b))
     return out
 
@@ -456,24 +462,32 @@ def fmt_dmr(v) -> str:
     return "-" if v is None else f"{v:.4f}"
 
 
+FORMAL_N = 2999
+
+
+def formal_dmr(missed: int) -> float:
+    return missed / FORMAL_N
+
+
 def write_summary(results: list[dict]) -> None:
     header = (
-        "| Mode | B | Speed eligible | Speed ontime | Speed missed | "
-        "Speed censored | Speed DMR |"
+        "| Mode | B | wheel_n | ontime | late | incomplete | censored | "
+        "Observed DMR | Fixed Formal DMR (N=2999) |"
     )
-    sep = "|---|---:|---:|---:|---:|---:|---:|"
+    sep = "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
     lines = [
         "# Zephyr/TF-M AuthReq single-task Speed Sensor (Wheel) DMR",
         "",
         "Harness: `SMARM_MT1000_ENABLE=1` + `SMARM_MT_WHEEL_ONLY=1` "
         "(SonarTask not started). `formal_dmr.csv` schema unchanged; "
-        "`sonar_n=0`. DMR = missed/eligible with missed = late + "
-        "incomplete_miss + instr_lost. Censored is not a miss. "
-        "No `.tex` edits. Concurrent Dual logs were not modified.",
+        "`sonar_n=0`. Observed DMR = missed/eligible with missed = late + "
+        "incomplete_miss + instr_lost. Fixed Formal DMR uses N=2999. "
+        "Censored is not a miss. No `.tex` edits. Concurrent Dual logs "
+        "were not modified.",
         "",
     ]
     titles = {
-        10: "## 10 Hz, wall 30 s (Wheel10)",
+        10: "## 10 Hz, wall 300 s (Wheel10)",
         100: "## 100 Hz, wall 30 s (Wheel100)",
         1000: "## 1000 Hz, wall 3 s (Wheel1000)",
     }
@@ -481,12 +495,16 @@ def write_summary(results: list[dict]) -> None:
     for item in results:
         by_hz[item["hz"]].append(item)
     for hz in (10, 100, 1000):
+        if not by_hz[hz]:
+            continue
         lines += [titles[hz], "", header, sep]
         for item in by_hz[hz]:
             w = item["wheel"]
+            incomplete = w.get("incomplete_miss", 0)
             lines.append(
-                f"| {item['mode']} | {item['B']} | {w['eligible']} | {w['ontime']} | "
-                f"{w['missed']} | {w['censored']} | {fmt_dmr(w['dmr'])} |"
+                f"| {item['mode']} | {item['B']} | {w['n']} | {w['ontime']} | "
+                f"{w['late']} | {incomplete} | {w['censored']} | "
+                f"{fmt_dmr(w['dmr'])} | {fmt_dmr(formal_dmr(w['missed']))} |"
             )
         lines.append("")
     text = "\n".join(lines) + "\n"
@@ -507,9 +525,9 @@ def preflight() -> None:
         "- AuthReq: `ATTEST_NS_256K_REGION=1`, `ATTEST_DMA_GUARD=1`, "
         "`ATTEST_AUTH_NEG_TEST=0`, `|M|=0x40000`.",
         "- Flags: `SMARM_MT1000_ENABLE=1`, `SMARM_MT_WHEEL_ONLY=1`.",
-        "- Profiles: Wheel10/wall30, Wheel100/wall30, Wheel1000/wall3.",
+        "- Profiles: Wheel10/wall300, Wheel100/wall30, Wheel1000/wall3.",
         "- Task priorities: Wheel 4, Attest 7 (no Sonar).",
-        "- Output: `logs/zephyr/zephyr_single_wheel_dmr/`.",
+        f"- Output: `{ROOT}/`.",
         "",
         "```",
         lsusb.strip(),
@@ -521,6 +539,22 @@ def preflight() -> None:
 
 
 def main() -> int:
+    global ROOT, RAW, LOGS, ART, BUILDS
+    only_hz = None
+    if "--hz" in sys.argv:
+        i = sys.argv.index("--hz")
+        only_hz = int(sys.argv[i + 1])
+    sweeps = [s for s in SWEEPS if only_hz is None or s["hz"] == only_hz]
+    if not sweeps:
+        log(f"no sweeps for --hz {only_hz}")
+        return 2
+    # 10 Hz wall300 campaign writes under wall300/ so legacy wall30 logs stay intact.
+    if only_hz == 10 and sweeps[0]["run"] == "wall300":
+        ROOT = ROOT / "wall300"
+        RAW = ROOT / "raw"
+        LOGS = ROOT / "logs"
+        ART = ROOT / "artifacts"
+        BUILDS = ROOT / "builds"
     for d in (RAW, LOGS, ART, BUILDS):
         d.mkdir(parents=True, exist_ok=True)
     if "--self-check" in sys.argv:
@@ -528,17 +562,23 @@ def main() -> int:
         assert kv("shuffle_mode=no-att B=1024 |M|=0x40000")["shuffle_mode"] == "no-att"
         log("self-check OK")
         return 0
+    expected = sum(len(cells_for(s)) for s in sweeps)
     preflight()
     results: list[dict] = []
     fails = 0
     first = True
-    for spec in SWEEPS:
+    abort = False
+    for spec in sweeps:
         for mode, mode_id, block in cells_for(spec):
             ok, parsed = run_cell(spec, mode, mode_id, block, pristine=first)
             first = False
             if not ok or parsed is None:
                 fails += 1
                 log(f"FAIL cell hz={spec['hz']} mode={mode} B={block}")
+                if mode == "no-att":
+                    log("no-att failed; aborting remaining cells for this profile")
+                    abort = True
+                    break
                 continue
             results.append(
                 {
@@ -548,9 +588,11 @@ def main() -> int:
                     "wheel": parsed["wheel"],
                 }
             )
+        if abort:
+            break
     write_summary(results)
-    log(f"done: {len(results)}/12 OK, fails={fails}")
-    return 0 if fails == 0 and len(results) == 12 else 1
+    log(f"done: {len(results)}/{expected} OK, fails={fails}")
+    return 0 if fails == 0 and len(results) == expected else 1
 
 
 if __name__ == "__main__":

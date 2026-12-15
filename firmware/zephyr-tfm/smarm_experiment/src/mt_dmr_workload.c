@@ -42,7 +42,7 @@ BUILD_ASSERT(CONFIG_SYS_CLOCK_TICKS_PER_SEC == 1000,
  * dual 100 Hz / wall10 reuse the same release map and formal_dmr.csv schema.
  *
  * SMARM_MT_WHEEL_ONLY=1 drops SonarTask and uses FreeRTOS single-task Wheel
- * observation windows: 10 Hz / 30 s, 100 Hz / 30 s, 1000 Hz / 3 s.
+ * observation windows: 10 Hz / 300 s, 100 Hz / 30 s, 1000 Hz / 3 s.
  */
 #ifndef SMARM_MT_HZ
 #define SMARM_MT_HZ 1000
@@ -71,11 +71,11 @@ BUILD_ASSERT(CONFIG_SYS_CLOCK_TICKS_PER_SEC == 1000,
 #define RT_JOB_CAP             3100U
 #elif SMARM_MT_HZ == 10
 #define RT_PROFILE_NAME        "Wheel10"
-#define RT_RUN_NAME            "wall30"
+#define RT_RUN_NAME            "wall300"
 #define RT_PERIOD_MS           100U
-#define RT_OBS_DURATION_US     30000000U
-#define RT_OBS_NOMINAL_JOBS    300U
-#define RT_JOB_CAP             360U
+#define RT_OBS_DURATION_US     300000000U
+#define RT_OBS_NOMINAL_JOBS    3000U
+#define RT_JOB_CAP             3100U
 #else
 #error "SMARM_MT_HZ must be 10, 100, or 1000"
 #endif
